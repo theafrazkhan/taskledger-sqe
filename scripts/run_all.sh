@@ -32,6 +32,10 @@ if [[ "$READY" != 1 ]]; then cat evidence/environment/server.log >&2; echo 'Serv
 FAILED=0
 npm run test:selenium 2>&1 | tee evidence/selenium/run.log || FAILED=1
 npm run test:postman 2>&1 | tee evidence/postman/run.log || FAILED=1
-bash scripts/run_jmeter.sh 2>&1 | tee evidence/jmeter/run.log || FAILED=1
+if bash scripts/run_jmeter.sh 2>&1 | tee evidence/jmeter/run.log; then
+  node scripts/capture_jmeter_dashboards.cjs 2>&1 | tee evidence/jmeter/capture.log || FAILED=1
+else
+  FAILED=1
+fi
 "$PYTHON_BIN" scripts/build_report.py
 exit "$FAILED"

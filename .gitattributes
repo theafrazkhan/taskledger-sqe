@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+# Preserve the exact logs, UI text and reports produced by the test software.
+evidence/** -whitespace

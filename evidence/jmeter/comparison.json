@@ -1,0 +1,29 @@
+{
+  "recorded_at_utc": "2026-12-01T19:09:51.855701+00:00",
+  "runs": [
+    {
+      "users": 5,
+      "samples": 250,
+      "expected_samples": 250,
+      "average_ms": 3.004,
+      "throughput_per_second": 38.42,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "observed_seconds": 6.507,
+      "source": "evidence/jmeter/users-5.jtl"
+    },
+    {
+      "users": 20,
+      "samples": 1000,
+      "expected_samples": 1000,
+      "average_ms": 3.131,
+      "throughput_per_second": 146.499,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "observed_seconds": 6.826,
+      "source": "evidence/jmeter/users-20.jtl"
+    }
+  ],
+  "throughput_definition": "Samples divided by seconds from first sample start to last sample end.",
+  "error_definition": "Unsuccessful JMeter samples, including response-assertion failures."
+}

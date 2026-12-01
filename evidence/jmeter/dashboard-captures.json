@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-12-01T19:12:46.730Z",
+  "source": "Apache JMeter generated HTML dashboards",
+  "captures": [
+    {
+      "users": 5,
+      "screenshot": "dashboard-5.png",
+      "statistics": "Requests\nExecutions\nResponse Times (ms)\nThroughput\nNetwork (KB/sec)\nLabel\n#Samples\nFAIL\nError %\nAverage\nMin\nMax\nMedian\n90th pct\n95th pct\n99th pct\nTransactions/s\nReceived\nSent\nTotal 250 0 0.00% 3.00 1 51 2.00 5.00 6.00 8.00 38.42 181.03 4.39\nGET / — TaskLedger home 250 0 0.00% 3.00 1 51 2.00 5.00 6.00 8.00 38.42 181.03 4.39"
+    },
+    {
+      "users": 20,
+      "screenshot": "dashboard-20.png",
+      "statistics": "Requests\nExecutions\nResponse Times (ms)\nThroughput\nNetwork (KB/sec)\nLabel\n#Samples\nFAIL\nError %\nAverage\nMin\nMax\nMedian\n90th pct\n95th pct\n99th pct\nTransactions/s\nReceived\nSent\nTotal 1000 0 0.00% 3.13 1 31 2.00 6.00 8.00 12.99 146.50 690.29 16.74\nGET / — TaskLedger home 1000 0 0.00% 3.13 1 31 2.00 6.00 8.00 12.99 146.50 690.29 16.74"
+    }
+  ]
+}

@@ -12,11 +12,21 @@ Register, sign in, add tasks, search titles, move work through To do / In progre
 
 ## Current execution status
 
-The saved run has **32/32 functional cases passing** through Flask's in-process test client and **4/4 basis-path tests passing** for `deletion_error`. Raw request/response records and logs are included. These results do not establish browser or network behavior.
+Real local software runs completed on 2 December 2026 (Asia/Karachi):
 
-The current workspace prevents creating a local TCP socket and cannot resolve dependency-download hosts. Selenium's JavaScript package, Newman and JMeter could not be installed here. Chrome and the Postman desktop executable are present, but no browser workflow or Postman request collection has executed. Their runner attempts are marked BLOCKED. The JMeter plan has been checked as XML only; no load samples, throughput, response-time results or load-test screenshots exist yet.
+| Run | Recorded result |
+|---|---|
+| Flask functional cases | 32/32 passed; raw request/response records and CSV included |
+| White-box basis paths | 4/4 passed for `deletion_error`; cyclomatic complexity 4 |
+| JavaScript Selenium, visible Chrome | 6/6 passed; six browser screenshots included |
+| Postman desktop Collection Runner | 18-request collection, 37 assertions passed, 0 failed, 0 skipped; screenshots included |
+| Newman command-line collection run | 18 requests, 37 assertions, 0 failures; full JSON and console log included |
+| Apache JMeter, 5 users | 250 samples; 3.004 ms average; 38.420 requests/s; 0% errors |
+| Apache JMeter, 20 users | 1,000 samples; 3.131 ms average; 146.499 requests/s; 0% errors |
 
-The local repository contains `main` and `testing/assignment-3`. GitHub publication, a pull request and contributions by the other members remain pending. The PDF is a working report until these execution and collaboration requirements are completed.
+The JMeter endpoint is the local home page, with 50 loops per user, a 2-second ramp-up and 100 ms pacing for both configurations. Raw JTL files, JMeter HTML dashboards and dashboard screenshots are included. This short local measurement does not establish production capacity or performance of authenticated database operations.
+
+The local repository contains `main` and `testing/assignment-3`. GitHub publication, a pull request and contributions by the other members remain pending. The report records the completed software tests and identifies the remaining collaboration evidence.
 
 ## Setup on a normal local machine
 
@@ -31,7 +41,7 @@ python app.py
 
 Open http://127.0.0.1:5000. The optional demo account is `student@example.com` / `DemoPass123!`. You can also create your own account. Seeding is idempotent and never resets an existing account. Stop the server with Ctrl+C.
 
-`setup.sh` installs Python requirements, JavaScript dependencies and Apache JMeter 5.6.3 into `tools/` if JMeter is not already available. The archive is verified against the official SHA-512 checksum. It needs internet access. `tools/` and all local databases are excluded from Git.
+`setup.sh` installs the tested Python versions from `requirements-lock.txt`, JavaScript dependencies from `package-lock.json`, and Apache JMeter 5.6.3 into `tools/` if JMeter is not already available. The archive is verified against the official SHA-512 checksum. It needs internet access. `tools/` and all local databases are excluded from Git.
 
 The database defaults to `instance/tasks.sqlite`. The optional `TASKLEDGER_DATABASE` environment variable selects another SQLite file. Set `TASKLEDGER_SECRET` to a random local secret if sessions should survive server restarts; the default is a fresh random key on every process start. Keep secrets out of Git. This prototype binds only to loopback and is intended for classroom use.
 
@@ -43,7 +53,7 @@ Stop any existing server on port 5000, then run:
 bash scripts/run_all.sh
 ```
 
-The script runs the functional and path tests, starts its own Flask server using `instance/integration.sqlite`, executes real Selenium and Newman processes, runs both JMeter configurations, builds the PDF, and stops only the server it started. A nonzero exit means a stage failed. Logs explain the failure; a prepared test is never recorded as a pass. The browser/API fixtures create unique disposable accounts. The integration database persists for inspection.
+The script runs the functional and path tests, starts its own Flask server using `instance/integration.sqlite`, executes Selenium and Newman, runs both JMeter configurations, captures the generated dashboards, builds the PDF, and stops only the server it started. A nonzero exit means a stage failed. The browser/API fixtures create unique disposable accounts. The integration database persists for inspection. Desktop Postman's separate UI run is documented in `evidence/postman/desktop/`; the shell runner does not repeat that desktop interaction.
 
 To see the actual browser, run `HEADED=1 bash scripts/run_all.sh`. Optional `CHROME_BINARY` and `CHROMEDRIVER_PATH` variables select installed binaries. The six Selenium cases take PNG screenshots after execution. Existing evidence files are replaced by a fresh run; preserve evidence before rerunning if you need a historical comparison. JMeter JTLs are archived automatically before replacement.
 
@@ -65,7 +75,7 @@ bash scripts/run_jmeter.sh
 python scripts/build_report.py
 ```
 
-Newman runs the exported Postman collection and saves JSON results. It does not provide evidence of a Postman desktop GUI run. For desktop Postman, follow `docs/tool-execution.md`, save its actual Collection Runner results and screenshots, then reference them in the report. The installed JMeter GUI can open `tests/jmeter/taskledger.jmx`; the script uses JMeter's non-GUI engine for measured load and generates HTML dashboards.
+Newman runs the exported Postman collection and saves JSON results. The separate Postman desktop run is also recorded with screenshots and captured runner text. For another desktop run, follow `docs/tool-execution.md`. The installed JMeter GUI can open `tests/jmeter/taskledger.jmx`; the load script uses JMeter's non-GUI engine and generates HTML dashboards.
 
 ## Assignment files
 
@@ -75,13 +85,13 @@ Newman runs the exported Postman collection and saves JSON results. It does not 
 | CFG, complexity and independent paths | `docs/diagrams/deletion-cfg.svg`, `tests/test_whitebox.py`, PDF |
 | Execution and defects | `evidence/blackbox/results.json`, `execution.csv`, `docs/defects.md` |
 | Selenium JavaScript | `tests/selenium/taskledger.cjs`, `evidence/selenium/` |
-| Postman collection and local environment | `tests/postman/`, `evidence/postman/` |
+| Postman collection and local environment | `tests/postman/TaskLedger.desktop-export.postman_collection.json` (exported from Postman), source collection/environment in the same directory, `evidence/postman/` |
 | JMeter plan and results directory | `tests/jmeter/taskledger.jmx`, `evidence/jmeter/` |
 | Collaboration steps and suggested work | `docs/collaboration.md`, `.github/pull_request_template.md` |
 | Testing report and final summary | `reports/SE3002-Assignment-3-Testing-Report.pdf`, `docs/final-summary.md` |
-| Local tool versions and failed server startup | `evidence/environment/` |
+| Observed tool versions and server log | `evidence/environment/` |
 
-`python scripts/build_report.py` rebuilds the PDF and final summary from saved evidence. It does not execute tests. `python scripts/package_submission.py` creates a submission ZIP and Git bundle beside this project. Regenerate the report and package after completing the external-tool runs and GitHub work.
+`python scripts/build_report.py` rebuilds the PDF and final summary from saved evidence. It does not execute tests. `python scripts/package_submission.py` creates a submission ZIP and Git bundle beside this project. Regenerate the report and package after new test runs or GitHub work.
 
 ## REST interface
 

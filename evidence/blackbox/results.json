@@ -13,8 +13,8 @@
       "input": "name=Afraz Test; email=afraz.test@example.com; password=StudyPass123!",
       "steps": "POST /api/register; sign in with the new credentials.",
       "expected": "201; public user fields returned; subsequent login is 200.",
-      "started_at_utc": "2026-12-01T18:18:47.482054+00:00",
-      "duration_ms": 473.07,
+      "started_at_utc": "2026-12-01T19:07:37.382615+00:00",
+      "duration_ms": 265.92,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -62,8 +62,8 @@
       "input": "email=afraz.example.com; otherwise valid registration",
       "steps": "POST /api/register.",
       "expected": "400; Enter a valid email address.",
-      "started_at_utc": "2026-12-01T18:18:47.955624+00:00",
-      "duration_ms": 29.98,
+      "started_at_utc": "2026-12-01T19:07:37.648750+00:00",
+      "duration_ms": 42.9,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -91,8 +91,8 @@
       "input": "password='p' repeated 7 times",
       "steps": "POST /api/register.",
       "expected": "400; Password must contain 8–64 characters.",
-      "started_at_utc": "2026-12-01T18:18:47.985935+00:00",
-      "duration_ms": 28.67,
+      "started_at_utc": "2026-12-01T19:07:37.692022+00:00",
+      "duration_ms": 32.09,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -120,8 +120,8 @@
       "input": "password='p' repeated 8 times",
       "steps": "Register; then sign in with the same password.",
       "expected": "201 registration; 200 login.",
-      "started_at_utc": "2026-12-01T18:18:48.014905+00:00",
-      "duration_ms": 381.3,
+      "started_at_utc": "2026-12-01T19:07:37.724404+00:00",
+      "duration_ms": 266.39,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -169,8 +169,8 @@
       "input": "password='p' repeated 64 times",
       "steps": "Register; then sign in with the same password.",
       "expected": "201 registration; 200 login.",
-      "started_at_utc": "2026-12-01T18:18:48.396534+00:00",
-      "duration_ms": 406.93,
+      "started_at_utc": "2026-12-01T19:07:37.990960+00:00",
+      "duration_ms": 319.19,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -218,8 +218,8 @@
       "input": "password='p' repeated 65 times",
       "steps": "POST /api/register.",
       "expected": "400; Password must contain 8–64 characters.",
-      "started_at_utc": "2026-12-01T18:18:48.803747+00:00",
-      "duration_ms": 37.02,
+      "started_at_utc": "2026-12-01T19:07:38.310380+00:00",
+      "duration_ms": 39.11,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -247,8 +247,8 @@
       "input": "second email='  AFRAZ.TEST@EXAMPLE.COM  '",
       "steps": "Attempt a second registration with the same normalized email.",
       "expected": "409; Email is already registered.",
-      "started_at_utc": "2026-12-01T18:18:48.841059+00:00",
-      "duration_ms": 401.83,
+      "started_at_utc": "2026-12-01T19:07:38.349715+00:00",
+      "duration_ms": 265.71,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -293,8 +293,8 @@
       "input": "afraz.test@example.com / StudyPass123!",
       "steps": "POST /api/login; GET /api/me.",
       "expected": "200 for both; same public user identity.",
-      "started_at_utc": "2026-12-01T18:18:49.243117+00:00",
-      "duration_ms": 424.73,
+      "started_at_utc": "2026-12-01T19:07:38.615594+00:00",
+      "duration_ms": 279.17,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -355,8 +355,8 @@
       "input": "afraz.test@example.com / WrongPass123!",
       "steps": "POST /api/login; GET /api/me.",
       "expected": "401 login with generic credential error; 401 profile access.",
-      "started_at_utc": "2026-12-01T18:18:49.668071+00:00",
-      "duration_ms": 411.51,
+      "started_at_utc": "2026-12-01T19:07:38.894950+00:00",
+      "duration_ms": 266.21,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -409,8 +409,8 @@
       "input": "title='xx'; priority=medium",
       "steps": "POST /api/tasks; GET /api/tasks.",
       "expected": "400; Title must contain 3–80 characters; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:50.079873+00:00",
-      "duration_ms": 393.55,
+      "started_at_utc": "2026-12-01T19:07:39.161319+00:00",
+      "duration_ms": 251.19,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -480,8 +480,8 @@
       "input": "title='xxx'; priority=medium",
       "steps": "Create task; list tasks.",
       "expected": "201; exact title; todo status; count=1.",
-      "started_at_utc": "2026-12-01T18:18:50.473690+00:00",
-      "duration_ms": 440.41,
+      "started_at_utc": "2026-12-01T19:07:39.412660+00:00",
+      "duration_ms": 309.1,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -528,7 +528,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:50",
+              "created_at": "2026-12-01 19:07:39",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -546,7 +546,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:50",
+                "created_at": "2026-12-01 19:07:39",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -567,8 +567,8 @@
       "input": "title='xxxx'; priority=medium",
       "steps": "Create task; list tasks.",
       "expected": "201; exact title; todo status; count=1.",
-      "started_at_utc": "2026-12-01T18:18:50.914431+00:00",
-      "duration_ms": 397.38,
+      "started_at_utc": "2026-12-01T19:07:39.721986+00:00",
+      "duration_ms": 305.37,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -615,7 +615,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:51",
+              "created_at": "2026-12-01 19:07:40",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -633,7 +633,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:51",
+                "created_at": "2026-12-01 19:07:40",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -654,8 +654,8 @@
       "input": "title='x' repeated 79 times; priority=medium",
       "steps": "Create task; list tasks.",
       "expected": "201; exact title; todo status; count=1.",
-      "started_at_utc": "2026-12-01T18:18:51.312107+00:00",
-      "duration_ms": 397.31,
+      "started_at_utc": "2026-12-01T19:07:40.027544+00:00",
+      "duration_ms": 299.54,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -702,7 +702,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:51",
+              "created_at": "2026-12-01 19:07:40",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -720,7 +720,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:51",
+                "created_at": "2026-12-01 19:07:40",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -741,8 +741,8 @@
       "input": "title='x' repeated 80 times; priority=medium",
       "steps": "Create task; list tasks.",
       "expected": "201; exact title; todo status; count=1.",
-      "started_at_utc": "2026-12-01T18:18:51.709691+00:00",
-      "duration_ms": 377.14,
+      "started_at_utc": "2026-12-01T19:07:40.327250+00:00",
+      "duration_ms": 294.28,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -789,7 +789,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:52",
+              "created_at": "2026-12-01 19:07:40",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -807,7 +807,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:52",
+                "created_at": "2026-12-01 19:07:40",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -828,8 +828,8 @@
       "input": "title='x' repeated 81 times; priority=medium",
       "steps": "Create task; list tasks.",
       "expected": "400; title-length error; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:52.087089+00:00",
-      "duration_ms": 347.19,
+      "started_at_utc": "2026-12-01T19:07:40.621742+00:00",
+      "duration_ms": 292.85,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -899,8 +899,8 @@
       "input": "title='   \\t   '",
       "steps": "Create task; list tasks.",
       "expected": "400; title-length error after trimming; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:52.434493+00:00",
-      "duration_ms": 330.54,
+      "started_at_utc": "2026-12-01T19:07:40.914799+00:00",
+      "duration_ms": 281.56,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -970,8 +970,8 @@
       "input": "title=Review test scenarios; priority=urgent",
       "steps": "Create task; list tasks.",
       "expected": "400; Priority must be low, medium or high; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:52.765275+00:00",
-      "duration_ms": 358.36,
+      "started_at_utc": "2026-12-01T19:07:41.196533+00:00",
+      "duration_ms": 277.06,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1041,8 +1041,8 @@
       "input": "q=rEvIeW",
       "steps": "GET /api/tasks?q=rEvIeW.",
       "expected": "200; exactly Review API collection returned; count=1.",
-      "started_at_utc": "2026-12-01T18:18:53.123912+00:00",
-      "duration_ms": 373.95,
+      "started_at_utc": "2026-12-01T19:07:41.473770+00:00",
+      "duration_ms": 262.54,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1089,7 +1089,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:53",
+              "created_at": "2026-12-01 19:07:41",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1108,7 +1108,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:53",
+              "created_at": "2026-12-01 19:07:41",
               "id": 2,
               "owner_id": 1,
               "priority": "medium",
@@ -1126,7 +1126,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:53",
+                "created_at": "2026-12-01 19:07:41",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -1147,8 +1147,8 @@
       "input": "q=unfindable",
       "steps": "GET /api/tasks?q=unfindable.",
       "expected": "200; tasks=[] and count=0.",
-      "started_at_utc": "2026-12-01T18:18:53.498093+00:00",
-      "duration_ms": 383.87,
+      "started_at_utc": "2026-12-01T19:07:41.736457+00:00",
+      "duration_ms": 292.85,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1195,7 +1195,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:53",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1225,8 +1225,8 @@
       "input": "status=in_progress",
       "steps": "PATCH task; inspect returned status.",
       "expected": "200; todo becomes in_progress.",
-      "started_at_utc": "2026-12-01T18:18:53.882213+00:00",
-      "duration_ms": 372.05,
+      "started_at_utc": "2026-12-01T19:07:42.029492+00:00",
+      "duration_ms": 287.04,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1273,7 +1273,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1291,7 +1291,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1311,8 +1311,8 @@
       "input": "status=in_progress followed by status=done",
       "steps": "Start task; mark it done.",
       "expected": "Both requests 200; final status done.",
-      "started_at_utc": "2026-12-01T18:18:54.254491+00:00",
-      "duration_ms": 384.78,
+      "started_at_utc": "2026-12-01T19:07:42.316703+00:00",
+      "duration_ms": 274.58,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1359,7 +1359,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1377,7 +1377,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1395,7 +1395,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1415,8 +1415,8 @@
       "input": "status=done directly from todo",
       "steps": "PATCH task; list tasks.",
       "expected": "409; transition error; persisted status remains todo.",
-      "started_at_utc": "2026-12-01T18:18:54.639615+00:00",
-      "duration_ms": 353.75,
+      "started_at_utc": "2026-12-01T19:07:42.591418+00:00",
+      "duration_ms": 270.8,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1463,7 +1463,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:54",
+              "created_at": "2026-12-01 19:07:42",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1492,7 +1492,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:54",
+                "created_at": "2026-12-01 19:07:42",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -1513,8 +1513,8 @@
       "input": "todo → in_progress → done → in_progress → todo",
       "steps": "Perform four PATCH requests in order.",
       "expected": "All 200; returned status matches each step; final status todo.",
-      "started_at_utc": "2026-12-01T18:18:54.993644+00:00",
-      "duration_ms": 377.65,
+      "started_at_utc": "2026-12-01T19:07:42.862383+00:00",
+      "duration_ms": 314.53,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1561,7 +1561,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1579,7 +1579,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1597,7 +1597,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1615,7 +1615,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1633,7 +1633,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1653,8 +1653,8 @@
       "input": "DELETE existing done task without cookie",
       "steps": "Use a separate anonymous client to DELETE; list using owner session.",
       "expected": "401; owner's task still exists.",
-      "started_at_utc": "2026-12-01T18:18:55.371528+00:00",
-      "duration_ms": 354.6,
+      "started_at_utc": "2026-12-01T19:07:43.177130+00:00",
+      "duration_ms": 322.51,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1701,7 +1701,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1719,7 +1719,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1737,7 +1737,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:55",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1764,7 +1764,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:55",
+                "created_at": "2026-12-01 19:07:43",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -1785,8 +1785,8 @@
       "input": "actor=second user; owner=first user; status=done",
       "steps": "DELETE as second user; list using owner session.",
       "expected": "403; owner's task still exists.",
-      "started_at_utc": "2026-12-01T18:18:55.726449+00:00",
-      "duration_ms": 687.19,
+      "started_at_utc": "2026-12-01T19:07:43.499809+00:00",
+      "duration_ms": 526.17,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1833,7 +1833,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:56",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1851,7 +1851,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:56",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1869,7 +1869,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:56",
+              "created_at": "2026-12-01 19:07:43",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -1929,7 +1929,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:56",
+                "created_at": "2026-12-01 19:07:43",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -1950,8 +1950,8 @@
       "input": "actor=owner; status=todo",
       "steps": "DELETE; list tasks.",
       "expected": "409; Complete the task before deleting it; task still exists.",
-      "started_at_utc": "2026-12-01T18:18:56.413840+00:00",
-      "duration_ms": 398.26,
+      "started_at_utc": "2026-12-01T19:07:44.026134+00:00",
+      "duration_ms": 277.58,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -1998,7 +1998,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:56",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -2025,7 +2025,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:56",
+                "created_at": "2026-12-01 19:07:44",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -2046,8 +2046,8 @@
       "input": "actor=owner; status=done",
       "steps": "DELETE; list tasks.",
       "expected": "204 with empty body; task count becomes 0.",
-      "started_at_utc": "2026-12-01T18:18:56.812398+00:00",
-      "duration_ms": 471.36,
+      "started_at_utc": "2026-12-01T19:07:44.303883+00:00",
+      "duration_ms": 291.9,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -2094,7 +2094,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -2112,7 +2112,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -2130,7 +2130,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -2167,8 +2167,8 @@
       "input": "Prepare SQE submission; priority=high; q=SQE",
       "steps": "Register; sign in; create; search; start; complete; delete; list.",
       "expected": "201 creation; correct search identity; 200 transitions; 204 deletion; final count=0.",
-      "started_at_utc": "2026-12-01T18:18:57.284025+00:00",
-      "duration_ms": 413.47,
+      "started_at_utc": "2026-12-01T19:07:44.595953+00:00",
+      "duration_ms": 308.42,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -2215,7 +2215,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "high",
@@ -2233,7 +2233,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:57",
+                "created_at": "2026-12-01 19:07:44",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "high",
@@ -2252,7 +2252,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "high",
@@ -2270,7 +2270,7 @@
           "status": 200,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:57",
+              "created_at": "2026-12-01 19:07:44",
               "id": 1,
               "owner_id": 1,
               "priority": "high",
@@ -2307,8 +2307,8 @@
       "input": "Logout; protected GET and POST; sign in again",
       "steps": "Sign out; attempt list and create; sign in again; list.",
       "expected": "200 logout; both unauthorized requests 401; original count remains 1 after login.",
-      "started_at_utc": "2026-12-01T18:18:57.697801+00:00",
-      "duration_ms": 510.03,
+      "started_at_utc": "2026-12-01T19:07:44.904565+00:00",
+      "duration_ms": 391.79,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -2355,7 +2355,7 @@
           "status": 201,
           "response": {
             "task": {
-              "created_at": "2026-12-01 18:18:58",
+              "created_at": "2026-12-01 19:07:45",
               "id": 1,
               "owner_id": 1,
               "priority": "medium",
@@ -2418,7 +2418,7 @@
             "count": 1,
             "tasks": [
               {
-                "created_at": "2026-12-01 18:18:58",
+                "created_at": "2026-12-01 19:07:45",
                 "id": 1,
                 "owner_id": 1,
                 "priority": "medium",
@@ -2439,8 +2439,8 @@
       "input": "email=' OR 1=1 --; password=StudyPass123!",
       "steps": "Attempt login; attempt protected list.",
       "expected": "401 for login and list; no authenticated session.",
-      "started_at_utc": "2026-12-01T18:18:58.208049+00:00",
-      "duration_ms": 188.55,
+      "started_at_utc": "2026-12-01T19:07:45.296518+00:00",
+      "duration_ms": 148.36,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -2493,8 +2493,8 @@
       "input": "JSON title=['not','text']",
       "steps": "POST task; list tasks.",
       "expected": "400; Title must be a string; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:58.396858+00:00",
-      "duration_ms": 328.59,
+      "started_at_utc": "2026-12-01T19:07:45.445031+00:00",
+      "duration_ms": 309.89,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [
@@ -2566,8 +2566,8 @@
       "input": "Content-Type=application/json; body={\"title\":",
       "steps": "POST malformed request; list tasks.",
       "expected": "400; Title must be a string; count remains 0.",
-      "started_at_utc": "2026-12-01T18:18:58.725640+00:00",
-      "duration_ms": 357.37,
+      "started_at_utc": "2026-12-01T19:07:45.755131+00:00",
+      "duration_ms": 304.48,
       "status": "PASS",
       "actual": "All status, response-field and persistence assertions passed.",
       "requests": [

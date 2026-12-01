@@ -1,0 +1,61 @@
+2026-12-02 00:09:21,894 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-02 00:09:21,914 INFO o.a.j.JMeter: Loading user properties from: /home/theafrazkhan/Desktop/New Folder 16/taskledger/tools/apache-jmeter-5.6.3/bin/user.properties
+2026-12-02 00:09:21,914 INFO o.a.j.JMeter: Loading system properties from: /home/theafrazkhan/Desktop/New Folder 16/taskledger/tools/apache-jmeter-5.6.3/bin/system.properties
+2026-12-02 00:09:21,914 INFO o.a.j.JMeter: Setting JMeter property: threads=1
+2026-12-02 00:09:21,915 INFO o.a.j.JMeter: Setting JMeter property: loops=10
+2026-12-02 00:09:21,915 INFO o.a.j.JMeter: Setting JMeter property: ramp=2
+2026-12-02 00:09:21,915 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-12-02 00:09:21,915 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.print_field_names=true
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: java.version=21.0.10
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: os.name=Linux
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: os.arch=amd64
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: os.version=6.8.0-149-generic
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-02 00:09:21,920 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-02 00:09:21,921 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-02 00:09:21,921 INFO o.a.j.JMeter: Available Processors =8
+2026-12-02 00:09:21,932 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-02 00:09:21,932 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-02 00:09:21,932 INFO o.a.j.JMeter: JMeterHome=/home/theafrazkhan/Desktop/New Folder 16/taskledger/tools/apache-jmeter-5.6.3
+2026-12-02 00:09:21,932 INFO o.a.j.JMeter: user.dir  =/home/theafrazkhan/Desktop/New Folder 16/taskledger
+2026-12-02 00:09:21,933 INFO o.a.j.JMeter: PWD       =/home/theafrazkhan/Desktop/New Folder 16/taskledger
+2026-12-02 00:09:21,933 INFO o.a.j.JMeter: IP: 127.0.1.1 Name: theafrazkhan FullName: theafrazkhan
+2026-12-02 00:09:21,947 INFO o.a.j.s.FileServer: Default base='/home/theafrazkhan/Desktop/New Folder 16/taskledger'
+2026-12-02 00:09:21,948 INFO o.a.j.s.FileServer: Set new base='/home/theafrazkhan/Desktop/New Folder 16/taskledger/tests/jmeter'
+2026-12-02 00:09:22,155 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-02 00:09:22,183 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-02 00:09:22,186 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-02 00:09:22,191 INFO o.a.j.s.SaveService: Loading file: tests/jmeter/taskledger.jmx
+2026-12-02 00:09:22,250 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 00:09:22,251 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 00:09:22,251 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 00:09:22,251 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-02 00:09:22,251 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-02 00:09:22,251 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-02 00:09:22,263 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-02 00:09:22,287 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-02 00:09:22,287 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-02 00:09:22,288 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-02 00:09:22,294 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-02 00:09:22,294 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-02 00:09:22,373 INFO o.a.j.JMeter: Running test (1796152162373)
+2026-12-02 00:09:22,392 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Concurrent home-page users
+2026-12-02 00:09:22,393 INFO o.a.j.e.StandardJMeterEngine: Starting 1 threads for group Concurrent home-page users.
+2026-12-02 00:09:22,393 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-02 00:09:22,393 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=1 ramp-up=2 delayedStart=false
+2026-12-02 00:09:22,397 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-02 00:09:22,397 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-02 00:09:22,399 INFO o.a.j.t.JMeterThread: Thread started: Concurrent home-page users 1-1
+2026-12-02 00:09:22,518 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = theafrazkhan
+2026-12-02 00:09:22,524 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-02 00:09:22,525 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-02 00:09:22,525 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-02 00:09:22,525 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-02 00:09:22,525 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-02 00:09:23,603 INFO o.a.j.t.JMeterThread: Thread is done: Concurrent home-page users 1-1
+2026-12-02 00:09:23,603 INFO o.a.j.t.JMeterThread: Thread finished: Concurrent home-page users 1-1
+2026-12-02 00:09:23,606 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-02 00:09:23,612 INFO o.a.j.r.Summariser: summary =     10 in 00:00:01 =    8.1/s Avg:     8 Min:     2 Max:    32 Err:     0 (0.00%)

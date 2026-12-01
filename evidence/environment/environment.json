@@ -1,11 +1,13 @@
 {
-  "recorded_at_utc": "2026-12-01T18:23:59.459944+00:00",
+  "recorded_at_utc": "2026-12-01T19:12:45.254315+00:00",
   "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
   "python": "3.10.12",
   "packages": {
     "Flask": "3.0.0",
-    "Werkzeug": "3.1.4",
-    "reportlab": "3.6.8"
+    "Werkzeug": "3.1.9",
+    "reportlab": "4.5.1",
+    "selenium-webdriver": "4.27.0",
+    "newman": "6.2.1"
   },
   "tools": {
     "node": {
@@ -39,15 +41,24 @@
       "version_output": "git version 2.34.1"
     },
     "jmeter": {
-      "installed": false
+      "installed": true,
+      "path": "/home/theafrazkhan/Desktop/New Folder 16/taskledger/tools/apache-jmeter-5.6.3/bin/jmeter",
+      "exit_code": 0,
+      "version_output": "WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release\nWARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release\nWARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release\nWARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release\n    _    ____   _    ____ _   _ _____       _ __  __ _____ _____ _____ ____\n   / \\  |  _ \\ / \\  / ___| | | | ____|     | |  \\/  | ____|_   _| ____|  _ \\\n  / _ \\ | |_) / _ \\| |   | |_| |  _|    _  | | |\\/| |  _|   | | |  _| | |_) |\n / ___ \\|  __/ ___ \\ |___|  _  | |___  | |_| | |  | | |___  | | | |___|  _ <\n/_/   \\_\\_| /_/   \\_\\____|_| |_|_____|  \\___/|_|  |_|_____| |_| |_____|_| \\_\\ 5.6.3\n\nCopyright (c) 1999-2024 The Apache Software Foundation"
     },
     "postman": {
       "installed": true,
-      "path": "/snap/bin/postman"
+      "path": "/snap/bin/postman",
+      "version": "11.71.7"
     }
   },
+  "hardware": {
+    "logical_cpus": 8,
+    "available_cpus": 8,
+    "memory": "MemTotal:       16217708 kB",
+    "processor": "Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz"
+  },
   "local_socket": {
-    "available": false,
-    "error": "[Errno 1] Operation not permitted"
+    "available": true
   }
 }

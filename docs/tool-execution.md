@@ -1,5 +1,7 @@
 # Running the required software
 
+The recorded run completed on 2 December 2026: six Selenium cases passed in visible Chrome; the 18-request collection passed all 37 assertions in Postman desktop and separately in Newman; Apache JMeter completed 250 samples at 5 users and 1,000 samples at 20 users, with no errors. The following steps describe how to repeat those runs.
+
 These steps must be performed on the actual applications. Prepared files and startup errors are not successful executions. Capture screenshots only after the corresponding action has really run.
 
 ## Selenium WebDriver with JavaScript
@@ -18,7 +20,7 @@ Browser setup uses a fresh disposable account per case. Fixture account creation
 3. Run all 18 requests in order in the Collection Runner, one iteration. Keep the cookie jar enabled; login establishes a session used by subsequent requests. The first request resets the session. Every run generates a unique account email.
 4. Inspect the request statuses and Tests tab. There are GET, POST, PATCH and DELETE requests, positive/negative cases, status assertions and selected field assertions.
 5. Export/download the actual runner results if supported by your Postman version, and save them under `evidence/postman/desktop/`. Capture the actual runner summary and a negative request's test results. Do not substitute screenshots of an imported but unexecuted collection.
-6. For reproducible command-line evidence, `npm run test:postman` runs the same collection through the official Newman runner and saves its JSON output. The PDF automatically reads that output. If only the desktop run is performed, add its results and screenshot references to the report explicitly; the generator does not infer results from a picture.
+6. For reproducible command-line evidence, `npm run test:postman` runs the same collection through the official Newman runner and saves its JSON output. The PDF automatically reads that output. The recorded desktop run also has screenshots, visible runner text, and `runner-results.json` derived from its actual summary. The generator reads `evidence/postman/desktop/status.json`; update that file only from a completed observed desktop run.
 
 The collection has 18 requests and 37 assertions: 18 status checks and 19 response checks. Response failures can stop later workflow steps from succeeding; inspect the earliest failed request. Using a fresh account makes reruns independent of existing task data. Test accounts remain in the local database; use a disposable integration database for repeated runs.
 

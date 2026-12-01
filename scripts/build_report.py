@@ -221,6 +221,8 @@ def main():
     whitebox = load("evidence/whitebox/results.json", {})
     selenium = load("evidence/selenium/results.json", {"status": "NOT RUN", "cases": []})
     postman = load("evidence/postman/status.json", {"status": "NOT RUN"})
+    desktop = load("evidence/postman/desktop/status.json", {"status": "NOT RUN"})
+    newman = load("evidence/postman/newman-results.json", {})
     jmeter = load("evidence/jmeter/status.json", {"status": "NOT RUN"})
     comparison = load("evidence/jmeter/comparison.json") if jmeter["status"] == "COMPLETED" else None
     external_complete = (selenium["status"] == "PASS" and len(selenium.get("cases", [])) >= 3
@@ -249,31 +251,40 @@ def main():
         summary += "No application defects were detected in that executed scope. "
     else:
         summary += "Investigate the recorded failed or unexecuted functional cases. "
-    summary += (f"Selenium status: {selenium['status']}. Postman/Newman status: {postman['status']}. JMeter status: {jmeter['status']}. ")
+    summary += (f"Selenium: {sum(case['status'] == 'PASS' for case in selenium.get('cases', []))}/{len(selenium.get('cases', []))} cases passed in Chrome. "
+                f"Newman: {postman.get('statistics', {}).get('requests', {}).get('total', 0)} requests and {postman.get('statistics', {}).get('assertions', {}).get('total', 0)} assertions; status {postman['status']}. "
+                f"Postman desktop: {desktop['status']}. ")
     if jmeter["status"] != "COMPLETED":
         summary += "No measured load comparison is available. "
+    elif comparison:
+        for run in comparison['runs']:
+            summary += f"JMeter at {run['users']} users: {run['samples']} samples, mean {run['average_ms']} ms, {run['throughput_per_second']} requests/s, {run['error_rate_percent']}% errors. "
     if complete:
         summary += "The required testing and collaboration artifacts are recorded. The results assess this small classroom application and the measured local workload; they do not establish production readiness."
+    elif external_complete:
+        summary += "The tested features behaved as specified and the short local load runs had no errors. The load endpoint only renders the home page; it does not establish performance of authenticated database operations. GitHub collaboration evidence remains pending."
     else:
-        summary += "The recorded results support the tested backend rules. Required external-tool and GitHub evidence must be completed and reviewed before a final overall quality assessment."
-    (ROOT / "docs/final-summary.md").write_text("# Final testing summary\n\n" + summary + "\n\nThis summary reflects saved evidence, not completion of every assignment requirement.\n")
+        summary += "The recorded results support the tested backend rules. Remaining tool runs and GitHub evidence are listed in this report."
+    (ROOT / "docs/final-summary.md").write_text("# Final testing summary\n\n" + summary + "\n")
     story = [Spacer(1, 23*mm), para("SOFTWARE QUALITY ENGINEERING / SE3002"),
              Paragraph("TaskLedger<br/>Testing Report", styles["ReportTitle"]),
-             heading("Assignment 3", 2), para("Testing report based on recorded execution evidence." if complete else "Working report — required external-tool runs and GitHub evidence remain to be completed."), Spacer(1, 7*mm),
+             heading("Assignment 3", 2), para("Testing report based on recorded execution evidence." if complete else ("Software test runs completed. GitHub collaboration evidence remains pending." if external_complete else "Working report — see the execution status for pending requirements.")), Spacer(1, 7*mm),
              table([["Group member", "Student ID"], *[[member["name"], member["student_id"]] for member in metadata["members"]]], [WIDTH*.6, WIDTH*.4]),
              Spacer(1, 10*mm), para(f"Report generated: {generated}"),
              para("Application: local Flask/SQLite task manager with accounts, search, task creation, status updates and completed-task deletion."),
-             para("Evidence is kept with the source code. Passing in-process tests are not browser, Postman or JMeter results."), PageBreak(),
+             para("Test logs, browser screenshots, Postman exports and JMeter results are kept with the source code."), PageBreak(),
              heading("Execution status and scope"), para("The report distinguishes designed tests, executed assertions and blocked tool runs. A negative test passes when the application rejects the input as specified. A missing executable or a failed server startup is an environment blocker, not a successful test."),
              table([["Area", "Recorded outcome", "Evidence"],
                     ["Functional cases", f"{blackbox['passed']}/{blackbox['total']} passed via Flask test client", "evidence/blackbox/results.json; execution.csv; run.log"],
                     ["Selected function", f"{whitebox.get('tests_run', 0)} path tests; {whitebox.get('failures', 0)} failures", "evidence/whitebox/results.json; run.log"],
                     ["Selenium", selenium["status"], "evidence/selenium/results.json; run.log"],
                     ["Postman / Newman", postman["status"], "evidence/postman/status.json; run.log"],
+                    ["Postman desktop", desktop["status"], "evidence/postman/desktop/"],
                     ["JMeter", jmeter["status"], "evidence/jmeter/status.json; run.log"],
                     ["GitHub", metadata["collaboration_status"], metadata["repository_url"] or "No verified repository URL yet"]], [WIDTH*.22, WIDTH*.36, WIDTH*.42]),
              heading("Observed environment", 2), para(f"Python {environment.get('python', 'not recorded')}; {environment.get('platform', 'platform not recorded')}. Packages: " + ", ".join(f"{key} {value}" for key,value in environment.get("packages", {}).items()) + "."),
-             para("Local socket probe: " + json.dumps(environment.get("local_socket", {})))]
+             para("Hardware: " + "; ".join(f"{key}={value}" for key,value in environment.get('hardware', {}).items())),
+             para("Browser: " + str(selenium.get('browser', 'not recorded')) + "; JavaScript Selenium WebDriver " + str(environment.get('packages', {}).get('selenium-webdriver', 'not recorded')) + "; Newman " + str(environment.get('packages', {}).get('newman', 'not recorded')) + "; Apache JMeter 5.6.3; Postman desktop " + str(environment.get('tools', {}).get('postman', {}).get('version', 'not recorded')) + ".")]
     if not environment.get("local_socket", {}).get("available", False):
         story.append(para("The Flask startup failed because socket creation is denied. Dependency downloads also failed. Browser, API-runner and load tests cannot reach a server in this workspace. See evidence/environment/server.log and the install logs. Browser captures and load measurements remain pending."))
     story += [PageBreak(), heading("Task 1 — Scenarios and black-box design")]
@@ -308,7 +319,7 @@ def main():
         for failure in failures:
             story += [heading(f"Failure: {failure['id']}", 2), para(failure["steps"]), para("Expected: " + failure["expected"]), para("Actual: " + failure["actual"])]
     else:
-        story.append(para("No application defect was detected in these executed cases. Expected validation failures (400/401/403/409) are passing negative tests. No defect screenshot was captured. Environment blockers are documented separately in docs/defects.md and are not counted as product defects."))
+        story.append(para("No application defect was detected in these executed cases. Expected validation failures (400/401/403/409) are passing negative tests. Selenium screenshots show the observed rejection messages. See docs/defects.md for scope and execution notes."))
     story += [PageBreak(), heading("Task 4 — Selenium WebDriver with JavaScript"),
               para("Source: tests/selenium/taskledger.cjs. Six cases: TC08 correct login, TC09 incorrect login, TC10 short title, TC18 mixed-case search, TC28 complete workflow, TC29 sign out and return. Fixture registration uses the API; the tested actions use Chrome through Selenium. The script uses explicit element/visibility/text waits, positive and negative assertions, per-case logging and real PNG screenshots after execution."),
               para(f"Recorded status: {selenium['status']}. Cases actually recorded: {len(selenium.get('cases', []))}."),
@@ -325,11 +336,24 @@ def main():
             story += [image, para(f"Actual Selenium capture: {screenshot.name}", True)]
     story += [heading("Task 5 — Postman API testing"),
               para("The exported v2.1 collection contains 18 ordered requests using GET, POST, PATCH and DELETE. It includes invalid email/password/title inputs, forbidden transitions, rejected deletion and access after logout. All requests assert status codes; selected response fields and the empty 204 body are also checked (37 assertions in total). A unique account and a session cookie isolate the workflow."),
-              para("Collection: tests/postman/TaskLedger.postman_collection.json. Environment: tests/postman/local.postman_environment.json."),
+              para("Postman desktop export: tests/postman/TaskLedger.desktop-export.postman_collection.json. The original collection used by Newman is tests/postman/TaskLedger.postman_collection.json. Environment: tests/postman/local.postman_environment.json."),
               para(f"Recorded Newman status: {postman['status']}. " + postman.get("reason", postman.get("error", "See saved runner statistics.")))]
     if postman.get("statistics"):
-        story.append(para("Actual runner statistics: " + json.dumps(postman["statistics"])))
-    story += [para("A Newman run is a real command-line execution of the Postman collection, not a desktop GUI run. Desktop Postman execution is not evidenced here. Import both JSON files, run the collection in order using the local environment and cookie jar, and save the actual runner results/screenshots. See docs/tool-execution.md."),
+        story.append(table([["Newman statistic", "Executed", "Failed"], *[[key, str(postman['statistics'][key]['total']), str(postman['statistics'][key]['failed'])] for key in ('iterations','requests','assertions')]]))
+    if newman.get('run', {}).get('executions'):
+        api_rows = [["Request", "Method", "Actual HTTP status", "Assertions"]]
+        for execution in newman['run']['executions']:
+            checks = execution.get('assertions', [])
+            api_rows.append([execution['item']['name'], execution['request']['method'], str(execution.get('response', {}).get('code', 'no response')), f"{sum(not check.get('error') for check in checks)}/{len(checks)} passed"])
+        story += [heading("Recorded API results", 2), table(api_rows, [WIDTH*.53, WIDTH*.13, WIDTH*.17, WIDTH*.17])]
+    story += [para("Postman desktop Collection Runner status: " + desktop['status'] + ". " + desktop.get('description', 'See docs/tool-execution.md for desktop execution steps.'))]
+    for filename, caption in [('runner-summary.png','Postman desktop Collection Runner results'), ('negative-case.png','Postman desktop negative-case assertions')]:
+        screenshot = ROOT / 'evidence/postman/desktop' / filename
+        if screenshot.exists():
+            image = Image(str(screenshot)); factor = min(WIDTH/image.imageWidth, 105*mm/image.imageHeight)
+            image.drawWidth=image.imageWidth*factor; image.drawHeight=image.imageHeight*factor
+            story += [image, para(caption, True)]
+    story += [
               heading("Task 6 — Apache JMeter performance testing"),
               para("Plan: tests/jmeter/taskledger.jmx. Target: GET http://127.0.0.1:5000/ (the local HTML endpoint). Both runs keep 50 iterations per user, a 2-second ramp-up, a 100 ms constant timer, keep-alive, connection/response timeouts and response assertions identical. Only concurrency changes: 5 versus 20 users. Each measured run has a separate, excluded 10-sample warm-up. Expected measured counts are 250 and 1,000."),
               para(f"Recorded status: {jmeter['status']}. {jmeter.get('reason', '')}")]
@@ -337,7 +361,13 @@ def main():
         rows = [["Users", "Samples", "Average ms", "Requests/s", "Error %"]]
         for run in comparison["runs"]:
             rows.append([str(run[key]) for key in ("users", "samples", "average_ms", "throughput_per_second", "error_rate_percent")])
-        story += [table(rows), *markdown((ROOT / "evidence/jmeter/comparison.md").read_text())]
+        story += [table(rows), *markdown((ROOT / "evidence/jmeter/comparison.md").read_text().split('\n\n',2)[-1])]
+        for users in (5,20):
+            screenshot = ROOT / f'evidence/jmeter/dashboard-{users}.png'
+            if screenshot.exists():
+                image=Image(str(screenshot)); factor=min(WIDTH/image.imageWidth,105*mm/image.imageHeight)
+                image.drawWidth=image.imageWidth*factor; image.drawHeight=image.imageHeight*factor
+                story += [image, para(f'Apache JMeter generated dashboard: {users} users. Source statistics.json and raw JTL samples are included.',True)]
     else:
         story += [table([["Users", "Average response time", "Throughput", "Error rate"], ["5", "Not measured", "Not measured", "Not measured"], ["20", "Not measured", "Not measured", "Not measured"]]),
                   para("No performance trend can be inferred without measured JTL samples. The XML plan being well-formed does not establish that JMeter has loaded or executed it.")]
@@ -350,8 +380,8 @@ def main():
               para("Each member must make their own meaningful contribution and review an actual feature-branch pull request. docs/collaboration.md provides the workflow. Add verified links to docs/submission.json and regenerate this report."),
               heading("Task 8 — Final testing summary"), para(summary),
               heading("Evidence and submission checklist", 2),
-              para("Included: application source, test design, diagrams, 32 functional case specifications and real request records, four white-box path results, six Selenium case scripts, Postman collection/environment, JMeter plan, runner startup logs, report generator, README and collaboration guide."),
-              para("Review every recorded result and the linked GitHub history before submission." if complete else "Still required for a complete submission: successful real browser automation with screenshots/logs; executed Postman requests and results; actual JMeter JTLs and a measured comparison; GitHub repository/PR links and verified contributions from every member. Regenerate the PDF and ZIP after completing them.")]
+              para("Included: application source, test design, diagrams, functional case specifications and request records, white-box path results, Selenium scripts and screenshots, Postman collection and runner outputs, JMeter plan, measured samples, HTML dashboards, report generator, README and collaboration guide."),
+              para("Review every recorded result and the linked GitHub history before submission." if complete else ("Remaining submission requirement: verified GitHub repository and pull request links, with meaningful contributions by all three group members. Add these to docs/submission.json and regenerate the PDF and ZIP." if external_complete else "Complete the pending software runs and GitHub evidence listed above, then regenerate the PDF and ZIP."))]
     filename = ROOT / "reports/SE3002-Assignment-3-Testing-Report.pdf"
     doc = SimpleDocTemplate(str(filename), pagesize=(210*mm, 297*mm), rightMargin=18*mm, leftMargin=18*mm,
                             topMargin=18*mm, bottomMargin=22*mm,

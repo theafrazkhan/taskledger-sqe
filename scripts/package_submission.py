@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 excluded = {".git", ".venv", "node_modules", "__pycache__", "instance", "tools", ".run_all.lock"}
 files = sorted(filename for filename in ROOT.rglob("*") if filename.is_file()
                and not excluded.intersection(filename.relative_to(ROOT).parts)
-               and filename.name not in {".env", ".coverage", "manifest.sha256"}
+               and filename.name not in {".env", ".coverage", "manifest.sha256", "jmeter.log"}
                and filename.suffix not in {".pyc", ".sqlite", ".sqlite-shm", ".sqlite-wal"})
 manifest = ROOT / "evidence/manifest.sha256"
 manifest.parent.mkdir(exist_ok=True)

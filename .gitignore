@@ -7,3 +7,4 @@ instance/
 .env
 .run_all.lock/
 tools/
+/jmeter.log
