@@ -1,0 +1,10 @@
+
+> taskledger-sqe@1.0.0 test:selenium
+> node tests/selenium/taskledger.cjs
+
+TC08 PASS: Correct credentials open the workspace
+TC09 PASS: Incorrect password leaves the user signed out
+TC10 PASS: Two-character task title is rejected
+TC18 PASS: Mixed-case search finds the matching task
+TC28 PASS: Create, find, start, complete and delete a task
+TC29 PASS: Sign out hides the workspace; saved tasks survive

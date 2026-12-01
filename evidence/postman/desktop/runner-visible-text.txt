@@ -1,0 +1,166 @@
+Home
+Workspaces
+API Network
+Search Postman
+Ctrl
+K
+  Invite
+Upgrade
+Afraz Khan's Workspace
+New
+Import
+Collections
+Environments
+History
+Flows
+My Collection
+TaskLedger — SE3002 API tests
+POST
+01 Reset session
+POST
+02 Invalid email [TC02]
+POST
+03 Register [TC01]
+POST
+04 Duplicate registration [TC07]
+POST
+05 Incorrect password [TC09]
+POST
+06 Login [TC08]
+GET
+07 List empty ledger
+POST
+08 Reject short title [TC10]
+POST
+09 Create a task [TC28]
+GET
+10 Search [TC18]
+PATCH
+11 Reject skipped state [TC22]
+DEL
+12 Reject unfinished deletion [TC26]
+PATCH
+13 Start task [TC20]
+PATCH
+14 Complete task [TC21]
+DEL
+15 Delete completed task [TC27]
+GET
+16 Confirm deletion
+POST
+17 Logout [TC29]
+GET
+18 Reject protected access after logout [TC29]
+Overview
+TaskLedger — SE3002 API tests
+TaskLedger — SE3002 API tests
+No environment
+TaskLedger — SE3002 API tests - Run results
+Ran today at 12:13:06 AM
+View all runs
+Run Again
+New Run
+Automate Run
+Share
+Source
+Runner
+Environment
+none
+Iterations
+1
+Duration
+1s 601ms
+All tests
+37
+Avg. Resp. Time
+35 ms
+All Tests
+Passed (37)
+Failed (0)
+Skipped (0)
+View Summary
+Iteration 1
+POST
+01 Reset session
+http://127.0.0.1:5000/api/logout
+200
+17 ms
+495 B
+2
+PASS
+HTTP 200
+PASS
+Signed out message
+POST
+02 Invalid email [TC02]
+http://127.0.0.1:5000/api/register
+400
+4 ms
+401 B
+2
+PASS
+HTTP 400
+PASS
+Email validation message
+POST
+03 Register [TC01]
+http://127.0.0.1:5000/api/register
+201
+130 ms
+478 B
+3
+PASS
+HTTP 201
+PASS
+Email and numeric identity
+PASS
+Password hash is private
+POST
+04 Duplicate registration [TC07]
+http://127.0.0.1:5000/api/register
+409
+112 ms
+398 B
+2
+PASS
+HTTP 409
+PASS
+Duplicate message
+POST
+05 Incorrect password [TC09]
+http://127.0.0.1:5000/api/login
+401
+117 ms
+405 B
+2
+PASS
+HTTP 401
+PASS
+Credential message
+POST
+06 Login [TC08]
+http://127.0.0.1:5000/api/login
+200
+147 ms
+594 B
+2
+PASS
+HTTP 200
+PASS
+Logged-in identity
+1
+Response
+
+This response doesn't have a body.
+
+Online
+Find and replace
+Console
+1
+Import Complete
+Postbot
+Runner
+Capture requests
+Cookies
+Vault
+Trash

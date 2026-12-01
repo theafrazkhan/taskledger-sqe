@@ -1,0 +1,2629 @@
+{
+  "runner": "Python / Flask in-process WSGI test client",
+  "network_transport_tested": false,
+  "total": 32,
+  "passed": 32,
+  "cases": [
+    {
+      "id": "TC01",
+      "scenario": "S01",
+      "technique": "Equivalence Partitioning",
+      "name": "Register with valid data",
+      "preconditions": "No existing account for the email.",
+      "input": "name=Afraz Test; email=afraz.test@example.com; password=StudyPass123!",
+      "steps": "POST /api/register; sign in with the new credentials.",
+      "expected": "201; public user fields returned; subsequent login is 200.",
+      "started_at_utc": "2026-12-01T19:07:37.382615+00:00",
+      "duration_ms": 265.92,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC02",
+      "scenario": "S01",
+      "technique": "Equivalence Partitioning",
+      "name": "Reject malformed email",
+      "preconditions": "No account required.",
+      "input": "email=afraz.example.com; otherwise valid registration",
+      "steps": "POST /api/register.",
+      "expected": "400; Enter a valid email address.",
+      "started_at_utc": "2026-12-01T19:07:37.648750+00:00",
+      "duration_ms": 42.9,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 400,
+          "response": {
+            "error": "Enter a valid email address"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC03",
+      "scenario": "S01",
+      "technique": "Boundary Value Analysis",
+      "name": "Password immediately below minimum",
+      "preconditions": "No existing account.",
+      "input": "password='p' repeated 7 times",
+      "steps": "POST /api/register.",
+      "expected": "400; Password must contain 8–64 characters.",
+      "started_at_utc": "2026-12-01T19:07:37.692022+00:00",
+      "duration_ms": 32.09,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "ppppppp"
+          },
+          "status": 400,
+          "response": {
+            "error": "Password must contain 8–64 characters"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC04",
+      "scenario": "S01",
+      "technique": "Boundary Value Analysis",
+      "name": "Password at minimum",
+      "preconditions": "No existing account.",
+      "input": "password='p' repeated 8 times",
+      "steps": "Register; then sign in with the same password.",
+      "expected": "201 registration; 200 login.",
+      "started_at_utc": "2026-12-01T19:07:37.724404+00:00",
+      "duration_ms": 266.39,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "pppppppp"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "pppppppp"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC05",
+      "scenario": "S01",
+      "technique": "Boundary Value Analysis",
+      "name": "Password at maximum",
+      "preconditions": "No existing account.",
+      "input": "password='p' repeated 64 times",
+      "steps": "Register; then sign in with the same password.",
+      "expected": "201 registration; 200 login.",
+      "started_at_utc": "2026-12-01T19:07:37.990960+00:00",
+      "duration_ms": 319.19,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC06",
+      "scenario": "S01",
+      "technique": "Boundary Value Analysis",
+      "name": "Password immediately above maximum",
+      "preconditions": "No existing account.",
+      "input": "password='p' repeated 65 times",
+      "steps": "POST /api/register.",
+      "expected": "400; Password must contain 8–64 characters.",
+      "started_at_utc": "2026-12-01T19:07:38.310380+00:00",
+      "duration_ms": 39.11,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+          },
+          "status": 400,
+          "response": {
+            "error": "Password must contain 8–64 characters"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC07",
+      "scenario": "S01",
+      "technique": "Error Guessing",
+      "name": "Duplicate email with case and surrounding spaces",
+      "preconditions": "Register afraz.test@example.com first.",
+      "input": "second email='  AFRAZ.TEST@EXAMPLE.COM  '",
+      "steps": "Attempt a second registration with the same normalized email.",
+      "expected": "409; Email is already registered.",
+      "started_at_utc": "2026-12-01T19:07:38.349715+00:00",
+      "duration_ms": 265.71,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "  AFRAZ.TEST@EXAMPLE.COM  ",
+            "password": "StudyPass123!"
+          },
+          "status": 409,
+          "response": {
+            "error": "Email is already registered"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC08",
+      "scenario": "S02",
+      "technique": "Equivalence Partitioning",
+      "name": "Sign in with correct credentials",
+      "preconditions": "Registered account; signed out.",
+      "input": "afraz.test@example.com / StudyPass123!",
+      "steps": "POST /api/login; GET /api/me.",
+      "expected": "200 for both; same public user identity.",
+      "started_at_utc": "2026-12-01T19:07:38.615594+00:00",
+      "duration_ms": 279.17,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/me",
+          "input": null,
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC09",
+      "scenario": "S02",
+      "technique": "Equivalence Partitioning",
+      "name": "Reject incorrect password",
+      "preconditions": "Registered account; signed out.",
+      "input": "afraz.test@example.com / WrongPass123!",
+      "steps": "POST /api/login; GET /api/me.",
+      "expected": "401 login with generic credential error; 401 profile access.",
+      "started_at_utc": "2026-12-01T19:07:38.894950+00:00",
+      "duration_ms": 266.21,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "WrongPass123!"
+          },
+          "status": 401,
+          "response": {
+            "error": "Email or password is incorrect"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/me",
+          "input": null,
+          "status": 401,
+          "response": {
+            "error": "Authentication required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC10",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title immediately below minimum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='xx'; priority=medium",
+      "steps": "POST /api/tasks; GET /api/tasks.",
+      "expected": "400; Title must contain 3–80 characters; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:39.161319+00:00",
+      "duration_ms": 251.19,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xx",
+            "priority": "medium"
+          },
+          "status": 400,
+          "response": {
+            "error": "Title must contain 3–80 characters"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC11",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title at minimum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='xxx'; priority=medium",
+      "steps": "Create task; list tasks.",
+      "expected": "201; exact title; todo status; count=1.",
+      "started_at_utc": "2026-12-01T19:07:39.412660+00:00",
+      "duration_ms": 309.1,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xxx",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:39",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "xxx"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:39",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "xxx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC12",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title immediately above minimum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='xxxx'; priority=medium",
+      "steps": "Create task; list tasks.",
+      "expected": "201; exact title; todo status; count=1.",
+      "started_at_utc": "2026-12-01T19:07:39.721986+00:00",
+      "duration_ms": 305.37,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xxxx",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:40",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "xxxx"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:40",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "xxxx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC13",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title immediately below maximum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='x' repeated 79 times; priority=medium",
+      "steps": "Create task; list tasks.",
+      "expected": "201; exact title; todo status; count=1.",
+      "started_at_utc": "2026-12-01T19:07:40.027544+00:00",
+      "duration_ms": 299.54,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:40",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:40",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC14",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title at maximum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='x' repeated 80 times; priority=medium",
+      "steps": "Create task; list tasks.",
+      "expected": "201; exact title; todo status; count=1.",
+      "started_at_utc": "2026-12-01T19:07:40.327250+00:00",
+      "duration_ms": 294.28,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:40",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:40",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC15",
+      "scenario": "S03",
+      "technique": "Boundary Value Analysis",
+      "name": "Task title immediately above maximum",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='x' repeated 81 times; priority=medium",
+      "steps": "Create task; list tasks.",
+      "expected": "400; title-length error; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:40.621742+00:00",
+      "duration_ms": 292.85,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+            "priority": "medium"
+          },
+          "status": 400,
+          "response": {
+            "error": "Title must contain 3–80 characters"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC16",
+      "scenario": "S03",
+      "technique": "Error Guessing",
+      "name": "Reject whitespace-only title",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title='   \\t   '",
+      "steps": "Create task; list tasks.",
+      "expected": "400; title-length error after trimming; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:40.914799+00:00",
+      "duration_ms": 281.56,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "   \t   ",
+            "priority": "medium"
+          },
+          "status": 400,
+          "response": {
+            "error": "Title must contain 3–80 characters"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC17",
+      "scenario": "S03",
+      "technique": "Equivalence Partitioning",
+      "name": "Reject priority outside allowed set",
+      "preconditions": "Registered and signed in; no tasks.",
+      "input": "title=Review test scenarios; priority=urgent",
+      "steps": "Create task; list tasks.",
+      "expected": "400; Priority must be low, medium or high; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:41.196533+00:00",
+      "duration_ms": 277.06,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "urgent"
+          },
+          "status": 400,
+          "response": {
+            "error": "Priority must be low, medium or high"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC18",
+      "scenario": "S04",
+      "technique": "Equivalence Partitioning",
+      "name": "Search without case sensitivity",
+      "preconditions": "Signed in; tasks Review API collection and Write report.",
+      "input": "q=rEvIeW",
+      "steps": "GET /api/tasks?q=rEvIeW.",
+      "expected": "200; exactly Review API collection returned; count=1.",
+      "started_at_utc": "2026-12-01T19:07:41.473770+00:00",
+      "duration_ms": 262.54,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review API collection",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:41",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review API collection"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Write report",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:41",
+              "id": 2,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Write report"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks?q=rEvIeW",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:41",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "Review API collection"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC19",
+      "scenario": "S04",
+      "technique": "Equivalence Partitioning",
+      "name": "Search with no matching title",
+      "preconditions": "Signed in; one task exists.",
+      "input": "q=unfindable",
+      "steps": "GET /api/tasks?q=unfindable.",
+      "expected": "200; tasks=[] and count=0.",
+      "started_at_utc": "2026-12-01T19:07:41.736457+00:00",
+      "duration_ms": 292.85,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks?q=unfindable",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC20",
+      "scenario": "S05",
+      "technique": "State Transition Testing",
+      "name": "Start a task",
+      "preconditions": "Signed in; a todo task exists.",
+      "input": "status=in_progress",
+      "steps": "PATCH task; inspect returned status.",
+      "expected": "200; todo becomes in_progress.",
+      "started_at_utc": "2026-12-01T19:07:42.029492+00:00",
+      "duration_ms": 287.04,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC21",
+      "scenario": "S05",
+      "technique": "State Transition Testing",
+      "name": "Complete a started task",
+      "preconditions": "Signed in; a todo task exists.",
+      "input": "status=in_progress followed by status=done",
+      "steps": "Start task; mark it done.",
+      "expected": "Both requests 200; final status done.",
+      "started_at_utc": "2026-12-01T19:07:42.316703+00:00",
+      "duration_ms": 274.58,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "done",
+              "title": "Review test scenarios"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC22",
+      "scenario": "S05",
+      "technique": "State Transition Testing",
+      "name": "Reject skipped lifecycle stage",
+      "preconditions": "Signed in; a todo task exists.",
+      "input": "status=done directly from todo",
+      "steps": "PATCH task; list tasks.",
+      "expected": "409; transition error; persisted status remains todo.",
+      "started_at_utc": "2026-12-01T19:07:42.591418+00:00",
+      "duration_ms": 270.8,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:42",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 409,
+          "response": {
+            "error": "That status transition is not allowed"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:42",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "Review test scenarios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC23",
+      "scenario": "S05",
+      "technique": "State Transition Testing",
+      "name": "Reopen and return to To do",
+      "preconditions": "Signed in; create a task.",
+      "input": "todo → in_progress → done → in_progress → todo",
+      "steps": "Perform four PATCH requests in order.",
+      "expected": "All 200; returned status matches each step; final status todo.",
+      "started_at_utc": "2026-12-01T19:07:42.862383+00:00",
+      "duration_ms": 314.53,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "done",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "todo"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC24",
+      "scenario": "S06",
+      "technique": "Decision Table Testing",
+      "name": "Anonymous user cannot delete",
+      "preconditions": "Owner has a done task; requesting client has no session.",
+      "input": "DELETE existing done task without cookie",
+      "steps": "Use a separate anonymous client to DELETE; list using owner session.",
+      "expected": "401; owner's task still exists.",
+      "started_at_utc": "2026-12-01T19:07:43.177130+00:00",
+      "duration_ms": 322.51,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "done",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/tasks/1",
+          "input": null,
+          "status": 401,
+          "response": {
+            "error": "Authentication required"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:43",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "done",
+                "title": "Review test scenarios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC25",
+      "scenario": "S06",
+      "technique": "Decision Table Testing",
+      "name": "Another user cannot delete",
+      "preconditions": "Owner has a done task; second account signed in separately.",
+      "input": "actor=second user; owner=first user; status=done",
+      "steps": "DELETE as second user; list using owner session.",
+      "expected": "403; owner's task still exists.",
+      "started_at_utc": "2026-12-01T19:07:43.499809+00:00",
+      "duration_ms": 526.17,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:43",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "done",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "shaheer.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "shaheer.test@example.com",
+              "id": 2,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "shaheer.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "shaheer.test@example.com",
+              "id": 2,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/tasks/1",
+          "input": null,
+          "status": 403,
+          "response": {
+            "error": "You do not own this task"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:43",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "done",
+                "title": "Review test scenarios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC26",
+      "scenario": "S06",
+      "technique": "Decision Table Testing",
+      "name": "Owner cannot delete unfinished task",
+      "preconditions": "Owner signed in with a todo task.",
+      "input": "actor=owner; status=todo",
+      "steps": "DELETE; list tasks.",
+      "expected": "409; Complete the task before deleting it; task still exists.",
+      "started_at_utc": "2026-12-01T19:07:44.026134+00:00",
+      "duration_ms": 277.58,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/tasks/1",
+          "input": null,
+          "status": 409,
+          "response": {
+            "error": "Complete the task before deleting it"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:44",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "Review test scenarios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC27",
+      "scenario": "S06",
+      "technique": "Decision Table Testing",
+      "name": "Owner can delete completed task",
+      "preconditions": "Owner signed in with a done task.",
+      "input": "actor=owner; status=done",
+      "steps": "DELETE; list tasks.",
+      "expected": "204 with empty body; task count becomes 0.",
+      "started_at_utc": "2026-12-01T19:07:44.303883+00:00",
+      "duration_ms": 291.9,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "in_progress",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "done",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/tasks/1",
+          "input": null,
+          "status": 204,
+          "response": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC28",
+      "scenario": "S08",
+      "technique": "Scenario-Based Testing",
+      "name": "Complete a student's task workflow",
+      "preconditions": "Fresh account; no tasks.",
+      "input": "Prepare SQE submission; priority=high; q=SQE",
+      "steps": "Register; sign in; create; search; start; complete; delete; list.",
+      "expected": "201 creation; correct search identity; 200 transitions; 204 deletion; final count=0.",
+      "started_at_utc": "2026-12-01T19:07:44.595953+00:00",
+      "duration_ms": 308.42,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Prepare SQE submission",
+            "priority": "high"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "high",
+              "status": "todo",
+              "title": "Prepare SQE submission"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks?q=SQE",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:44",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "high",
+                "status": "todo",
+                "title": "Prepare SQE submission"
+              }
+            ]
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "in_progress"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "high",
+              "status": "in_progress",
+              "title": "Prepare SQE submission"
+            }
+          }
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/tasks/1",
+          "input": {
+            "status": "done"
+          },
+          "status": 200,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:44",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "high",
+              "status": "done",
+              "title": "Prepare SQE submission"
+            }
+          }
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/tasks/1",
+          "input": null,
+          "status": 204,
+          "response": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC29",
+      "scenario": "S07",
+      "technique": "Scenario-Based Testing",
+      "name": "Sign out protects data and preserves tasks",
+      "preconditions": "Signed in with one task.",
+      "input": "Logout; protected GET and POST; sign in again",
+      "steps": "Sign out; attempt list and create; sign in again; list.",
+      "expected": "200 logout; both unauthorized requests 401; original count remains 1 after login.",
+      "started_at_utc": "2026-12-01T19:07:44.904565+00:00",
+      "duration_ms": 391.79,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Review test scenarios",
+            "priority": "medium"
+          },
+          "status": 201,
+          "response": {
+            "task": {
+              "created_at": "2026-12-01 19:07:45",
+              "id": 1,
+              "owner_id": 1,
+              "priority": "medium",
+              "status": "todo",
+              "title": "Review test scenarios"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/logout",
+          "input": null,
+          "status": 200,
+          "response": {
+            "message": "Signed out"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 401,
+          "response": {
+            "error": "Authentication required"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": "Unauthorized task"
+          },
+          "status": 401,
+          "response": {
+            "error": "Authentication required"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 1,
+            "tasks": [
+              {
+                "created_at": "2026-12-01 19:07:45",
+                "id": 1,
+                "owner_id": 1,
+                "priority": "medium",
+                "status": "todo",
+                "title": "Review test scenarios"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC30",
+      "scenario": "S02",
+      "technique": "Error Guessing",
+      "name": "SQL-like login input does not bypass authentication",
+      "preconditions": "One registered account; requester signed out.",
+      "input": "email=' OR 1=1 --; password=StudyPass123!",
+      "steps": "Attempt login; attempt protected list.",
+      "expected": "401 for login and list; no authenticated session.",
+      "started_at_utc": "2026-12-01T19:07:45.296518+00:00",
+      "duration_ms": 148.36,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "' OR 1=1 --",
+            "password": "StudyPass123!"
+          },
+          "status": 401,
+          "response": {
+            "error": "Email or password is incorrect"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 401,
+          "response": {
+            "error": "Authentication required"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC31",
+      "scenario": "S03",
+      "technique": "Equivalence Partitioning",
+      "name": "Reject a non-string title",
+      "preconditions": "Signed in; no tasks.",
+      "input": "JSON title=['not','text']",
+      "steps": "POST task; list tasks.",
+      "expected": "400; Title must be a string; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:45.445031+00:00",
+      "duration_ms": 309.89,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": {
+            "title": [
+              "not",
+              "text"
+            ]
+          },
+          "status": 400,
+          "response": {
+            "error": "Title must be a string"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "TC32",
+      "scenario": "S03",
+      "technique": "Error Guessing",
+      "name": "Reject truncated JSON",
+      "preconditions": "Signed in; no tasks.",
+      "input": "Content-Type=application/json; body={\"title\":",
+      "steps": "POST malformed request; list tasks.",
+      "expected": "400; Title must be a string; count remains 0.",
+      "started_at_utc": "2026-12-01T19:07:45.755131+00:00",
+      "duration_ms": 304.48,
+      "status": "PASS",
+      "actual": "All status, response-field and persistence assertions passed.",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/register",
+          "input": {
+            "name": "Afraz Test",
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 201,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/login",
+          "input": {
+            "email": "afraz.test@example.com",
+            "password": "StudyPass123!"
+          },
+          "status": 200,
+          "response": {
+            "user": {
+              "email": "afraz.test@example.com",
+              "id": 1,
+              "name": "Afraz Test"
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/tasks",
+          "input": "{\"title\":",
+          "status": 400,
+          "response": {
+            "error": "Title must be a string"
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks",
+          "input": null,
+          "status": 200,
+          "response": {
+            "count": 0,
+            "tasks": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "runner": "Postman collection via Newman",
+  "statistics": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 19,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 37,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "recorded_at_utc": "2026-12-01T19:08:03.576Z"
+}

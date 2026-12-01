@@ -1,0 +1,118 @@
+
+> taskledger-sqe@1.0.0 test:postman
+> node scripts/run_postman.cjs
+
+newman
+
+TaskLedger — SE3002 API tests
+
+→ 01 Reset session
+  POST http://127.0.0.1:5000/api/logout [200 OK, 495B, 26ms]
+  ✓  HTTP 200
+  ✓  Signed out message
+
+→ 02 Invalid email [TC02]
+  POST http://127.0.0.1:5000/api/register [400 BAD REQUEST, 401B, 5ms]
+  ✓  HTTP 400
+  ✓  Email validation message
+
+→ 03 Register [TC01]
+  POST http://127.0.0.1:5000/api/register [201 CREATED, 478B, 142ms]
+  ✓  HTTP 201
+  ✓  Email and numeric identity
+  ✓  Password hash is private
+
+→ 04 Duplicate registration [TC07]
+  POST http://127.0.0.1:5000/api/register [409 CONFLICT, 398B, 124ms]
+  ✓  HTTP 409
+  ✓  Duplicate message
+
+→ 05 Incorrect password [TC09]
+  POST http://127.0.0.1:5000/api/login [401 UNAUTHORIZED, 405B, 121ms]
+  ✓  HTTP 401
+  ✓  Credential message
+
+→ 06 Login [TC08]
+  POST http://127.0.0.1:5000/api/login [200 OK, 594B, 123ms]
+  ✓  HTTP 200
+  ✓  Logged-in identity
+
+→ 07 List empty ledger
+  GET http://127.0.0.1:5000/api/tasks [200 OK, 389B, 5ms]
+  ✓  HTTP 200
+  ✓  Empty task list
+
+→ 08 Reject short title [TC10]
+  POST http://127.0.0.1:5000/api/tasks [400 BAD REQUEST, 413B, 4ms]
+  ✓  HTTP 400
+  ✓  Title validation message
+
+→ 09 Create a task [TC28]
+  POST http://127.0.0.1:5000/api/tasks [201 CREATED, 504B, 14ms]
+  ✓  HTTP 201
+  ✓  Task fields
+
+→ 10 Search [TC18]
+  GET http://127.0.0.1:5000/api/tasks?q=rEvIeW [200 OK, 512B, 5ms]
+  ✓  HTTP 200
+  ✓  Case-insensitive match
+
+→ 11 Reject skipped state [TC22]
+  PATCH http://127.0.0.1:5000/api/tasks/1 [409 CONFLICT, 422B, 4ms]
+  ✓  HTTP 409
+  ✓  Transition message
+
+→ 12 Reject unfinished deletion [TC26]
+  DELETE http://127.0.0.1:5000/api/tasks/1 [409 CONFLICT, 421B, 4ms]
+  ✓  HTTP 409
+  ✓  Deletion rule message
+
+→ 13 Start task [TC20]
+  PATCH http://127.0.0.1:5000/api/tasks/1 [200 OK, 506B, 12ms]
+  ✓  HTTP 200
+  ✓  Status is in_progress
+
+→ 14 Complete task [TC21]
+  PATCH http://127.0.0.1:5000/api/tasks/1 [200 OK, 499B, 15ms]
+  ✓  HTTP 200
+  ✓  Status is done
+
+→ 15 Delete completed task [TC27]
+  DELETE http://127.0.0.1:5000/api/tasks/1 [204 NO CONTENT, 362B, 15ms]
+  ✓  HTTP 204
+  ✓  Body is empty
+
+→ 16 Confirm deletion
+  GET http://127.0.0.1:5000/api/tasks [200 OK, 389B, 5ms]
+  ✓  HTTP 200
+  ✓  No remaining tasks
+
+→ 17 Logout [TC29]
+  POST http://127.0.0.1:5000/api/logout [200 OK, 495B, 4ms]
+  ✓  HTTP 200
+  ✓  Signed out message
+
+→ 18 Reject protected access after logout [TC29]
+  GET http://127.0.0.1:5000/api/tasks [401 UNAUTHORIZED, 398B, 3ms]
+  ✓  HTTP 401
+  ✓  Authentication message
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                18 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                37 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 935ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 1.19kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 35ms [min: 3ms, max: 142ms, s.d.: 49ms] │
+└────────────────────────────────────────────────────────────────┘

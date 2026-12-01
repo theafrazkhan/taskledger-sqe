@@ -1,0 +1,415 @@
+{
+  "generated_at_utc": "2026-12-01T20:29:54.836Z",
+  "slides": 58,
+  "application": "TaskLedger",
+  "testing_report": "reports/SE3002-Assignment-3-Testing-Report.pdf",
+  "note": "Original test-run evidence is read directly; extra UI captures are separate demonstrations.",
+  "content": [
+    {
+      "number": 1,
+      "section": "Assignment 3",
+      "title": "TaskLedger — Software Quality Engineering",
+      "source": "Recorded software runs: 2 December 2026 (Asia/Karachi)",
+      "notes": "Introduce the project as a small local Flask/SQLite task manager. The presentation covers the actual application, derivation of test cases, source-level reasoning, real Selenium and Postman execution, and measured JMeter load. Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending\n\nEvidence / source: Recorded software runs: 2 December 2026 (Asia/Karachi)"
+    },
+    {
+      "number": 2,
+      "section": "Results at a glance",
+      "title": "What actually ran",
+      "source": "evidence/{blackbox,whitebox,selenium,postman,jmeter}/",
+      "notes": "Each row refers to a different executed layer. Do not add the counts together as if all were the same kind of test. Thirty-two functional cases use Flask in process; six browser cases use JavaScript Selenium; the API collection has eighteen requests and thirty-seven assertions per run. Postman desktop and Newman are separate successful runs. The load samples are HTTP requests, not functional cases.\n\nEvidence / source: evidence/{blackbox,whitebox,selenium,postman,jmeter}/"
+    },
+    {
+      "number": 3,
+      "section": "Assignment coverage",
+      "title": "The eight required tasks",
+      "source": "Assignment brief; docs/submission.json; docs/test-design.md",
+      "notes": "Use this as the presentation roadmap. Marks are copied from the assignment brief, not a predicted grade. Tasks one through six and the testing summary have evidence. Task seven status: Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending\n\nEvidence / source: Assignment brief; docs/submission.json; docs/test-design.md"
+    },
+    {
+      "number": 4,
+      "section": "Application",
+      "title": "A small project with testable rules",
+      "source": "app.py; templates/index.html; static/app.js",
+      "notes": "Explain why a task manager is suitable: accounts expose valid and invalid credential classes; task titles have explicit boundaries; deletion combines conditions; status changes create a state machine; search and a full completion journey provide realistic scenarios.\n\nEvidence / source: app.py; templates/index.html; static/app.js"
+    },
+    {
+      "number": 5,
+      "section": "Application architecture",
+      "title": "A browser, a Flask service and SQLite",
+      "source": "app.py; static/app.js; requirements-lock.txt",
+      "notes": "Browser actions call fetch against REST endpoints. Flask performs input checks, session checks, state validation and persistence. SQLite stores users and tasks with an owner foreign key. The diagram is an explanation of the actual code, not a distributed production deployment.\n\nEvidence / source: app.py; static/app.js; requirements-lock.txt"
+    },
+    {
+      "number": 6,
+      "section": "Application walkthrough",
+      "title": "Register, then sign in",
+      "source": "presentation/assets/ui-captures.json; app.py:107–146",
+      "notes": "These are additional real UI captures taken for this presentation. The initial seven-character registration entry is used on the next slide to demonstrate validation. The accounts and email addresses are fictional local test data.\n\nEvidence / source: presentation/assets/ui-captures.json; app.py:107–146"
+    },
+    {
+      "number": 7,
+      "section": "Application walkthrough",
+      "title": "Validation appears where the user works",
+      "source": "presentation/assets/ui-register-negative.png; app.py:107–131",
+      "notes": "The seven-character password belongs just below the accepted interval. The server returns a 400 JSON error; the UI displays the message. The front-end form uses novalidate so the application’s response can be observed directly. This is expected negative-case behaviour, not a defect.\n\nEvidence / source: presentation/assets/ui-register-negative.png; app.py:107–131"
+    },
+    {
+      "number": 8,
+      "section": "Application walkthrough",
+      "title": "Create tasks with explicit boundaries",
+      "source": "presentation/assets/ui-title-negative.png; tests/blackbox/cases.json: TC10–TC17",
+      "notes": "Task creation trims outer whitespace and requires three to eighty Unicode code points. Priority must be low, medium or high. Here xx has length two, so the API rejects it and no task is inserted. Boundary tests later verify accepted values as well as rejections.\n\nEvidence / source: presentation/assets/ui-title-negative.png; tests/blackbox/cases.json: TC10–TC17"
+    },
+    {
+      "number": 9,
+      "section": "Application walkthrough",
+      "title": "Start a task, then complete it",
+      "source": "presentation/assets/ui-captures.json; app.py:13–18, 180–194",
+      "notes": "The same submission task moves through the supported lifecycle. Counters are recalculated from saved tasks. A done task may be reopened or deleted; the application does not allow skipping directly from todo to done.\n\nEvidence / source: presentation/assets/ui-captures.json; app.py:13–18, 180–194"
+    },
+    {
+      "number": 10,
+      "section": "Application walkthrough",
+      "title": "Search is literal and case-insensitive",
+      "source": "presentation/assets/ui-search.png; evidence/selenium/TC18-pass.png",
+      "notes": "The search input rEvIeW matches Review API collection. Search affects the visible task list; the summary counters remain totals for the entire account. The recorded Selenium case independently verified this behaviour on another disposable account.\n\nEvidence / source: presentation/assets/ui-search.png; evidence/selenium/TC18-pass.png"
+    },
+    {
+      "number": 11,
+      "section": "Application walkthrough",
+      "title": "Deletion obeys the completion rule",
+      "source": "presentation/assets/ui-captures.json; app.py:197–209",
+      "notes": "The left capture is an intentional rejected deletion. The right capture is after successful deletion while the Done filter is selected: the visible list is empty, but two other tasks remain in the account. Explain the difference between filtered count and total count.\n\nEvidence / source: presentation/assets/ui-captures.json; app.py:197–209"
+    },
+    {
+      "number": 12,
+      "section": "Task 1 · Black-box design",
+      "title": "Six techniques, chosen for suitable features",
+      "source": "docs/test-design.md; tests/blackbox/cases.json",
+      "notes": "Start from observable rules and derive inputs before execution. A technique is selected because it fits the feature. Equivalence classes fit formats and enumerations, boundaries fit lengths, a decision table fits deletion, transitions fit task status, journeys fit a full workflow, and error guessing probes likely mistakes.\n\nEvidence / source: docs/test-design.md; tests/blackbox/cases.json"
+    },
+    {
+      "number": 13,
+      "section": "Task 1 · Scenarios",
+      "title": "Eight observable test scenarios",
+      "source": "docs/test-design.md — Scenarios and feature selection",
+      "notes": "At least five scenarios were required. The project defines eight, separating the deletion decision from task transitions and distinguishing session behaviour from a full completion journey.\n\nEvidence / source: docs/test-design.md — Scenarios and feature selection"
+    },
+    {
+      "number": 14,
+      "section": "Task 1 · Equivalence partitioning",
+      "title": "Choose representatives from input classes",
+      "source": "tests/blackbox/cases.json; docs/test-design.md — Equivalence partitioning",
+      "notes": "The tested representative stands for an expected class of similar behaviour; it does not prove every value in the class. Valid partitions are sampled as well as invalid partitions.\n\nEvidence / source: tests/blackbox/cases.json; docs/test-design.md — Equivalence partitioning"
+    },
+    {
+      "number": 15,
+      "section": "Task 1 · Boundary value analysis",
+      "title": "Task title: test both sides of each boundary",
+      "source": "app.py:162–178; TC10–TC15",
+      "notes": "The valid interval is inclusive: three through eighty after trimming. Six tests use min−1, min, min+1, max−1, max, max+1. Other inputs are held valid. Accepted cases assert exact saved title and todo status; rejected cases assert the list is still empty.\n\nEvidence / source: app.py:162–178; TC10–TC15"
+    },
+    {
+      "number": 16,
+      "section": "Task 1 · Boundary value analysis",
+      "title": "Password: accepted and rejected edge values",
+      "source": "TC03–TC06; app.py:122–123",
+      "notes": "Four selected password boundaries are seven, eight, sixty-four and sixty-five characters. The accepted passwords are then used for login, which confirms they were usable credentials rather than just a successful registration status.\n\nEvidence / source: TC03–TC06; app.py:122–123"
+    },
+    {
+      "number": 17,
+      "section": "Task 1 · Decision table",
+      "title": "Deletion is controlled by three conditions",
+      "source": "TC24–TC27; app.deletion_error",
+      "notes": "The table assumes the task ID exists. A dash is a don’t-care condition after an earlier failure. Anonymous deletion is rejected first, then a non-owner, then an owner of an unfinished task. The fourth rule permits deletion. An unknown ID is a separate 404 outcome outside this reduced table.\n\nEvidence / source: TC24–TC27; app.deletion_error"
+    },
+    {
+      "number": 18,
+      "section": "Task 1 · State transitions",
+      "title": "Test the lifecycle, not only individual buttons",
+      "source": "app.py:13–18; TC20–TC23, TC27, TC29",
+      "notes": "Four directed task-state transitions are allowed: todo to in_progress, in_progress to todo, in_progress to done, done to in_progress. Cases twenty, twenty-one and twenty-three cover every allowed directed move. Case twenty-two checks one forbidden jump. This is not exhaustive coverage of every invalid transition.\n\nEvidence / source: app.py:13–18; TC20–TC23, TC27, TC29"
+    },
+    {
+      "number": 19,
+      "section": "Task 1 · Scenario-based testing",
+      "title": "Follow the student’s complete journey",
+      "source": "TC28 and TC29; tests/blackbox/run_cases.py",
+      "notes": "Case twenty-eight combines the features into a user journey and checks identity while searching, valid status changes, successful deletion and the final empty list. Case twenty-nine signs out, verifies protected GET and POST requests are rejected, signs in again and confirms the original task is still present.\n\nEvidence / source: TC28 and TC29; tests/blackbox/run_cases.py"
+    },
+    {
+      "number": 20,
+      "section": "Task 1 · Error guessing",
+      "title": "Try mistakes that ordinary users and clients make",
+      "source": "TC07, TC16, TC30, TC32; evidence/blackbox/results.json",
+      "notes": "These inputs were chosen from likely implementation mistakes. Normalization should prevent duplicate addresses, trimming should prevent invisible titles, parameterized login should reject an injection-shaped email, and malformed JSON should receive a controlled client error. A single injection-shaped case is not a security audit.\n\nEvidence / source: TC07, TC16, TC30, TC32; evidence/blackbox/results.json"
+    },
+    {
+      "number": 21,
+      "section": "Tasks 1 & 3 · Execution method",
+      "title": "Run the real Flask application in process",
+      "source": "tests/blackbox/run_cases.py:26–44, 176–210",
+      "notes": "This runner invokes actual Flask routes, sessions, validation and SQLite persistence through Flask’s WSGI test client. It does not use a browser or a TCP server. Every case gets a new temporary database. Fixture requests are saved along with verification requests. This prevents state leaking across cases.\n\nEvidence / source: tests/blackbox/run_cases.py:26–44, 176–210"
+    },
+    {
+      "number": 22,
+      "section": "Task 3 · Execution report",
+      "title": "All 32 designed functional cases passed",
+      "source": "evidence/blackbox/run.log; evidence/blackbox/execution.csv",
+      "notes": "This is the actual saved runner output. Each case passes only if all its status, response-field and persistence assertions pass. The CSV stores input, expected result, actual HTTP observations and pass/fail. Full request bodies are available in results.json.\n\nEvidence / source: evidence/blackbox/run.log; evidence/blackbox/execution.csv"
+    },
+    {
+      "number": 23,
+      "section": "Task 3 · An auditable example",
+      "title": "TC22: reject a skipped state and verify persistence",
+      "source": "evidence/blackbox/results.json — TC22",
+      "notes": "Read the expected rule first: a new task is todo and cannot become done directly. Then follow the actual request record. The PATCH returns 409; the following GET returns the same task still in todo. This is stronger than checking only a response code.\n\nEvidence / source: evidence/blackbox/results.json — TC22"
+    },
+    {
+      "number": 24,
+      "section": "Task 3 · Defects",
+      "title": "No defect was found in the executed scope",
+      "source": "docs/defects.md; evidence/selenium/TC09-pass.png",
+      "notes": "Do not count a correct 400, 401, 403 or 409 response as a defect. The executed suites found no unexpected application behaviour. That is scoped evidence, not a statement that the application has no possible bugs. If a real defect is found later, record its reproduction steps, expected/actual behaviour, affected build and screenshot before fixing it.\n\nEvidence / source: docs/defects.md; evidence/selenium/TC09-pass.png"
+    },
+    {
+      "number": 25,
+      "section": "Task 2 · White-box selection",
+      "title": "Inspect the deletion guard in the actual source",
+      "source": "app.py:21–29; evidence/whitebox/results.json",
+      "notes": "The selected function contains three sequential decisions and early returns. It is small enough to draw and reason about completely. It directly corresponds to the deletion decision table. The editor screenshot is an actual source-file view; the editable text on this slide is the same function.\n\nEvidence / source: app.py:21–29; evidence/whitebox/results.json"
+    },
+    {
+      "number": 26,
+      "section": "Task 2 · Control flow",
+      "title": "CFG: nine nodes, eleven edges",
+      "source": "docs/test-design.md — White-box selection; app.py:21–29",
+      "notes": "The single exit is an abstract CFG node. Return branches join there. Count only the numbered nodes; line bends are not nodes. There is one connected component, so E−N+2 is eleven minus nine plus two, equal to four. Cross-check with the three decisions plus one.\n\nEvidence / source: docs/test-design.md — White-box selection; app.py:21–29"
+    },
+    {
+      "number": 27,
+      "section": "Task 2 · Independent paths",
+      "title": "Four basis paths cover every decision outcome",
+      "source": "tests/test_whitebox.py; evidence/whitebox/results.json",
+      "notes": "Each added path introduces a previously unused decision outcome. P1 returns at the authentication guard. P2 passes authentication but fails ownership. P3 is the owner but has an unfinished task. P4 passes all three guards and returns None. Coverage statements here apply to this function only.\n\nEvidence / source: tests/test_whitebox.py; evidence/whitebox/results.json"
+    },
+    {
+      "number": 28,
+      "section": "Task 2 · Execute the path tests",
+      "title": "Run unittest and save the actual line traces",
+      "source": "tests/test_whitebox.py; evidence/whitebox/run.log",
+      "notes": "The script uses unittest for expected-return assertions and a Python line tracer for the selected function. It records the actual executed source lines in results.json. The zero-second display in this tiny unit suite is unittest’s rounded duration, not a claim of zero computational cost.\n\nEvidence / source: tests/test_whitebox.py; evidence/whitebox/run.log"
+    },
+    {
+      "number": 29,
+      "section": "Task 4 · Selenium WebDriver",
+      "title": "A real browser runs the selected cases",
+      "source": "tests/selenium/taskledger.cjs; package-lock.json; evidence/selenium/results.json",
+      "notes": "The required automation language is JavaScript. Node loads selenium-webdriver, builds a Chrome session and navigates to the local Flask app. Fixture registration uses the REST API; login and the case-specific interaction are performed in the browser. Recorded Chrome version is taken from WebDriver capabilities.\n\nEvidence / source: tests/selenium/taskledger.cjs; package-lock.json; evidence/selenium/results.json"
+    },
+    {
+      "number": 30,
+      "section": "Task 4 · Waits and interactions",
+      "title": "Wait for observable browser state",
+      "source": "tests/selenium/taskledger.cjs — waitFor, element, fill and textIs",
+      "notes": "Explain why a fixed sleep is weaker than waiting for the exact UI condition. elementLocated waits for existence, elementIsVisible waits for visibility, and textIs waits for the actual expected text. The row helper searches again after a re-render to avoid relying on stale elements.\n\nEvidence / source: tests/selenium/taskledger.cjs — waitFor, element, fill and textIs"
+    },
+    {
+      "number": 31,
+      "section": "Task 4 · Positive and negative cases",
+      "title": "The script asserts both acceptance and rejection",
+      "source": "tests/selenium/taskledger.cjs — TC08 and TC09 (selected case entries)",
+      "notes": "The login-positive test verifies the personal workspace and sign-out control. The negative login test asserts the visible error message and that the workspace is hidden. The short-title test then checks both validation text and an empty task list. These are actual script excerpts, not pseudocode.\n\nEvidence / source: tests/selenium/taskledger.cjs — TC08 and TC09 (selected case entries)"
+    },
+    {
+      "number": 32,
+      "section": "Task 4 · Recorded browser results",
+      "title": "Six automated cases passed",
+      "source": "evidence/selenium/results.json; evidence/selenium/TC10-pass.png",
+      "notes": "The table is loaded from the saved WebDriver results. Screenshots are captured after the case executes. The negative title screenshot proves the expected validation state, while the JSON and log retain the case outcome. The browser variant of TC29 checks workspace hiding and persistence; the API case additionally checks unauthorized HTTP statuses.\n\nEvidence / source: evidence/selenium/results.json; evidence/selenium/TC10-pass.png"
+    },
+    {
+      "number": 33,
+      "section": "Task 5 · API request coverage",
+      "title": "Four HTTP methods, positive and negative requests",
+      "source": "tests/postman/TaskLedger.postman_collection.json; evidence/postman/newman-results.json",
+      "notes": "These requests were executed in order. Login creates the cookie-based session for the protected requests. The first request resets any prior session. A unique account email makes repeated runs independent. Status assertions alone are supplemented by checks of selected JSON fields and the empty 204 body.\n\nEvidence / source: tests/postman/TaskLedger.postman_collection.json; evidence/postman/newman-results.json"
+    },
+    {
+      "number": 34,
+      "section": "Task 5 · API request coverage",
+      "title": "Four HTTP methods, positive and negative requests · continued",
+      "source": "tests/postman/TaskLedger.postman_collection.json; evidence/postman/newman-results.json",
+      "notes": "These requests were executed in order. Login creates the cookie-based session for the protected requests. The first request resets any prior session. A unique account email makes repeated runs independent. Status assertions alone are supplemented by checks of selected JSON fields and the empty 204 body.\n\nEvidence / source: tests/postman/TaskLedger.postman_collection.json; evidence/postman/newman-results.json"
+    },
+    {
+      "number": 35,
+      "section": "Task 5 · Postman desktop",
+      "title": "Import the collection and run the full sequence",
+      "source": "evidence/postman/desktop/runner-configuration.png; tests/postman/TaskLedger.desktop-export.postman_collection.json",
+      "notes": "This is the actual Postman desktop Collection Runner configuration used before execution. All eighteen requests are selected; one iteration is used. The collection-level baseUrl already points to localhost, so the saved desktop run uses no separate selected environment. A local environment file is also supplied for reuse.\n\nEvidence / source: evidence/postman/desktop/runner-configuration.png; tests/postman/TaskLedger.desktop-export.postman_collection.json"
+    },
+    {
+      "number": 36,
+      "section": "Task 5 · Postman desktop results",
+      "title": "37 passed · 0 failed · 0 skipped",
+      "source": "evidence/postman/desktop/{status.json,runner-summary.png,runner-results.json}",
+      "notes": "The screenshot is the actual desktop run, separate from Newman. The negative registration request receives 400 and both its status assertion and email-validation assertion pass. runner-results.json is explicitly derived from the captured desktop run-summary text. The Postman native collection export is included and was independently revalidated in Newman.\n\nEvidence / source: evidence/postman/desktop/{status.json,runner-summary.png,runner-results.json}"
+    },
+    {
+      "number": 37,
+      "section": "Task 5 · Response assertions",
+      "title": "Verify status codes and selected response fields",
+      "source": "tests/postman/TaskLedger.postman_collection.json — requests 03, 08, 15",
+      "notes": "Show the actual tests attached to requests. Register validates a numeric user identity and that the password hash is private. The negative title request checks the specific error field. DELETE checks the 204 response and an empty body. The collection contains thirty-seven assertions in total.\n\nEvidence / source: tests/postman/TaskLedger.postman_collection.json — requests 03, 08, 15"
+    },
+    {
+      "number": 38,
+      "section": "Task 5 · Newman",
+      "title": "Repeat the exported collection from the command line",
+      "source": "evidence/postman/run.log; evidence/postman/newman-results.json; scripts/run_postman.cjs",
+      "notes": "Newman is the command-line collection runner. The full JSON output saves each response, assertion and timing. In addition to the source collection run shown here, the collection exported by the desktop app was revalidated separately: eighteen requests and thirty-seven assertions passed again. That validation is saved under desktop-export-validation.\n\nEvidence / source: evidence/postman/run.log; evidence/postman/newman-results.json; scripts/run_postman.cjs"
+    },
+    {
+      "number": 39,
+      "section": "Task 6 · Apache JMeter",
+      "title": "The actual Thread Group configuration",
+      "source": "presentation/assets/jmeter-gui-plan.png; tests/jmeter/taskledger.jmx",
+      "notes": "This is a real JMeter GUI view of the saved plan, opened for the presentation. It is not a new load run. The threads parameter defaults to five; the CLI overrides it with five or twenty. Ramp defaults to two seconds, loops to fifty. The actual measurements were performed using JMeter’s non-GUI engine.\n\nEvidence / source: presentation/assets/jmeter-gui-plan.png; tests/jmeter/taskledger.jmx"
+    },
+    {
+      "number": 40,
+      "section": "Task 6 · Matched workloads",
+      "title": "Change users; keep the other settings consistent",
+      "source": "scripts/run_jmeter.sh; tests/jmeter/taskledger.jmx",
+      "notes": "The two invocations shown are the measured configurations after shell variables are resolved. The wrapper also performs a separate ten-sample warm-up before each run and excludes it from comparison. Only localhost is targeted. Expected counts are five times fifty and twenty times fifty.\n\nEvidence / source: scripts/run_jmeter.sh; tests/jmeter/taskledger.jmx"
+    },
+    {
+      "number": 41,
+      "section": "Task 6 · From samples to metrics",
+      "title": "The comparison is calculated from real JTL rows",
+      "source": "evidence/jmeter/users-{5,20}.jtl; scripts/summarize_jmeter.py",
+      "notes": "The JTL is JMeter’s CSV sample output. Elapsed is the measured response time in milliseconds; success includes response-assertion outcomes. Throughput uses the interval from the first sample start to the last sample end. This matches the values in JMeter’s generated statistics.json. Warm-up rows are stored separately and excluded.\n\nEvidence / source: evidence/jmeter/users-{5,20}.jtl; scripts/summarize_jmeter.py"
+    },
+    {
+      "number": 42,
+      "section": "Task 6 · Measured results",
+      "title": "JMeter: 5 concurrent users",
+      "source": "evidence/jmeter/dashboard-5/statistics.json; users-5.jtl",
+      "notes": "This is the actual JMeter-generated HTML dashboard captured in Chrome. Read the Statistics table: sample count, failures, average elapsed response time and transactions per second. Its values match the raw JTL summary. This report covers the home-page endpoint, not a browser page with all static assets or authenticated database operations.\n\nEvidence / source: evidence/jmeter/dashboard-5/statistics.json; users-5.jtl"
+    },
+    {
+      "number": 43,
+      "section": "Task 6 · Measured results",
+      "title": "JMeter: 20 concurrent users",
+      "source": "evidence/jmeter/dashboard-20/statistics.json; users-20.jtl",
+      "notes": "This is the actual JMeter-generated HTML dashboard captured in Chrome. Read the Statistics table: sample count, failures, average elapsed response time and transactions per second. Its values match the raw JTL summary. This report covers the home-page endpoint, not a browser page with all static assets or authenticated database operations.\n\nEvidence / source: evidence/jmeter/dashboard-20/statistics.json; users-20.jtl"
+    },
+    {
+      "number": 44,
+      "section": "Task 6 · Performance comparison",
+      "title": "More throughput; little change in mean latency",
+      "source": "evidence/jmeter/comparison.json; statistics.json for both JMeter runs",
+      "notes": "Use separate axes and scales so the audience can compare each metric clearly. A larger throughput value is better, while lower latency is better. Both charts begin at zero. The numeric labels come from the recorded samples and are also listed in the supporting table. Error rate is zero for both configurations.\n\nEvidence / source: evidence/jmeter/comparison.json; statistics.json for both JMeter runs"
+    },
+    {
+      "number": 45,
+      "section": "Task 6 · Interpretation and limits",
+      "title": "A useful local comparison, with a bounded scope",
+      "source": "evidence/environment/environment.json; evidence/jmeter/comparison.json",
+      "notes": "The mean difference is 0.127 milliseconds, about 4.23 percent. Throughput rises about 3.81 times with four times the users. Fixed pacing and ramp-up shape the observed throughput. The short run does not identify a capacity limit or prove why the small latency change occurred. The endpoint renders HTML and does not exercise the database or login hashing under load.\n\nEvidence / source: evidence/environment/environment.json; evidence/jmeter/comparison.json"
+    },
+    {
+      "number": 46,
+      "section": "Task 7 · Git and GitHub",
+      "title": "A public repository and a real feature-branch PR",
+      "source": "docs/submission.json; evidence/github/publication.json; git log --all",
+      "notes": "The app and setup README are on main. The testing/assignment-3 branch contains the complete test work, reports and slides, submitted through the linked pull request. Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending. Verified contributors: Afraz Khan. The PR remains open for real review; another member’s contribution or approval is not assumed.\n\nEvidence / source: docs/submission.json; evidence/github/publication.json; git log --all"
+    },
+    {
+      "number": 47,
+      "section": "Submission evidence",
+      "title": "The report and artifacts are part of the same project",
+      "source": "reports/SE3002-Assignment-3-Testing-Report.pdf; README.md; evidence/manifest.sha256",
+      "notes": "The original twenty-three-page PDF is supplied alongside this presentation. The deck includes its methods, diagrams, test outcomes and actual software captures; the appendix gives all thirty-two functional cases. The supporting report retains fuller tables and request details.\n\nEvidence / source: reports/SE3002-Assignment-3-Testing-Report.pdf; README.md; evidence/manifest.sha256"
+    },
+    {
+      "number": 48,
+      "section": "Reproduce the work",
+      "title": "Commands to set up, run and rebuild the report",
+      "source": "README.md; scripts/setup.sh; scripts/run_all.sh",
+      "notes": "Run from the taskledger project root. setup creates a virtual environment and installs pinned Python and JavaScript dependencies plus JMeter. run_all starts its own local server, runs the suites, captures dashboards and rebuilds the PDF. For a live demonstration, start app.py separately; stop it before run_all to avoid a port conflict. Desktop Postman is a separate UI action and is not repeated by run_all.\n\nEvidence / source: README.md; scripts/setup.sh; scripts/run_all.sh"
+    },
+    {
+      "number": 49,
+      "section": "Task 8 · Final assessment",
+      "title": "The tested behaviours matched the specification",
+      "source": "docs/final-summary.md; all recorded evidence folders",
+      "notes": "Summarize by evidence, not by a blanket guarantee. Functional rules, selected paths, browser journeys and API assertions passed. Both short local load configurations had zero failures and roughly three-millisecond means. The remaining collaboration requirement is explicit. Future work is additional scope rather than a hidden claim that all possible behaviour was tested.\n\nEvidence / source: docs/final-summary.md; all recorded evidence folders"
+    },
+    {
+      "number": 50,
+      "section": "Appendix · Full test register",
+      "title": "TC01–TC06: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC01 — Register with valid data\nPreconditions: No existing account for the email.\nInput: name=Afraz Test; email=afraz.test@example.com; password=StudyPass123!\nSteps: POST /api/register; sign in with the new credentials.\nExpected: 201; public user fields returned; subsequent login is 200.\nActual: All status, response-field and persistence assertions passed.\n\nTC02 — Reject malformed email\nPreconditions: No account required.\nInput: email=afraz.example.com; otherwise valid registration\nSteps: POST /api/register.\nExpected: 400; Enter a valid email address.\nActual: All status, response-field and persistence assertions passed.\n\nTC03 — Password immediately below minimum\nPreconditions: No existing account.\nInput: password='p' repeated 7 times\nSteps: POST /api/register.\nExpected: 400; Password must contain 8–64 characters.\nActual: All status, response-field and persistence assertions passed.\n\nTC04 — Password at minimum\nPreconditions: No existing account.\nInput: password='p' repeated 8 times\nSteps: Register; then sign in with the same password.\nExpected: 201 registration; 200 login.\nActual: All status, response-field and persistence assertions passed.\n\nTC05 — Password at maximum\nPreconditions: No existing account.\nInput: password='p' repeated 64 times\nSteps: Register; then sign in with the same password.\nExpected: 201 registration; 200 login.\nActual: All status, response-field and persistence assertions passed.\n\nTC06 — Password immediately above maximum\nPreconditions: No existing account.\nInput: password='p' repeated 65 times\nSteps: POST /api/register.\nExpected: 400; Password must contain 8–64 characters.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 51,
+      "section": "Appendix · Full test register",
+      "title": "TC07–TC12: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC07 — Duplicate email with case and surrounding spaces\nPreconditions: Register afraz.test@example.com first.\nInput: second email='  AFRAZ.TEST@EXAMPLE.COM  '\nSteps: Attempt a second registration with the same normalized email.\nExpected: 409; Email is already registered.\nActual: All status, response-field and persistence assertions passed.\n\nTC08 — Sign in with correct credentials\nPreconditions: Registered account; signed out.\nInput: afraz.test@example.com / StudyPass123!\nSteps: POST /api/login; GET /api/me.\nExpected: 200 for both; same public user identity.\nActual: All status, response-field and persistence assertions passed.\n\nTC09 — Reject incorrect password\nPreconditions: Registered account; signed out.\nInput: afraz.test@example.com / WrongPass123!\nSteps: POST /api/login; GET /api/me.\nExpected: 401 login with generic credential error; 401 profile access.\nActual: All status, response-field and persistence assertions passed.\n\nTC10 — Task title immediately below minimum\nPreconditions: Registered and signed in; no tasks.\nInput: title='xx'; priority=medium\nSteps: POST /api/tasks; GET /api/tasks.\nExpected: 400; Title must contain 3–80 characters; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC11 — Task title at minimum\nPreconditions: Registered and signed in; no tasks.\nInput: title='xxx'; priority=medium\nSteps: Create task; list tasks.\nExpected: 201; exact title; todo status; count=1.\nActual: All status, response-field and persistence assertions passed.\n\nTC12 — Task title immediately above minimum\nPreconditions: Registered and signed in; no tasks.\nInput: title='xxxx'; priority=medium\nSteps: Create task; list tasks.\nExpected: 201; exact title; todo status; count=1.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 52,
+      "section": "Appendix · Full test register",
+      "title": "TC13–TC18: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC13 — Task title immediately below maximum\nPreconditions: Registered and signed in; no tasks.\nInput: title='x' repeated 79 times; priority=medium\nSteps: Create task; list tasks.\nExpected: 201; exact title; todo status; count=1.\nActual: All status, response-field and persistence assertions passed.\n\nTC14 — Task title at maximum\nPreconditions: Registered and signed in; no tasks.\nInput: title='x' repeated 80 times; priority=medium\nSteps: Create task; list tasks.\nExpected: 201; exact title; todo status; count=1.\nActual: All status, response-field and persistence assertions passed.\n\nTC15 — Task title immediately above maximum\nPreconditions: Registered and signed in; no tasks.\nInput: title='x' repeated 81 times; priority=medium\nSteps: Create task; list tasks.\nExpected: 400; title-length error; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC16 — Reject whitespace-only title\nPreconditions: Registered and signed in; no tasks.\nInput: title='   \\t   '\nSteps: Create task; list tasks.\nExpected: 400; title-length error after trimming; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC17 — Reject priority outside allowed set\nPreconditions: Registered and signed in; no tasks.\nInput: title=Review test scenarios; priority=urgent\nSteps: Create task; list tasks.\nExpected: 400; Priority must be low, medium or high; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC18 — Search without case sensitivity\nPreconditions: Signed in; tasks Review API collection and Write report.\nInput: q=rEvIeW\nSteps: GET /api/tasks?q=rEvIeW.\nExpected: 200; exactly Review API collection returned; count=1.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 53,
+      "section": "Appendix · Full test register",
+      "title": "TC19–TC24: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC19 — Search with no matching title\nPreconditions: Signed in; one task exists.\nInput: q=unfindable\nSteps: GET /api/tasks?q=unfindable.\nExpected: 200; tasks=[] and count=0.\nActual: All status, response-field and persistence assertions passed.\n\nTC20 — Start a task\nPreconditions: Signed in; a todo task exists.\nInput: status=in_progress\nSteps: PATCH task; inspect returned status.\nExpected: 200; todo becomes in_progress.\nActual: All status, response-field and persistence assertions passed.\n\nTC21 — Complete a started task\nPreconditions: Signed in; a todo task exists.\nInput: status=in_progress followed by status=done\nSteps: Start task; mark it done.\nExpected: Both requests 200; final status done.\nActual: All status, response-field and persistence assertions passed.\n\nTC22 — Reject skipped lifecycle stage\nPreconditions: Signed in; a todo task exists.\nInput: status=done directly from todo\nSteps: PATCH task; list tasks.\nExpected: 409; transition error; persisted status remains todo.\nActual: All status, response-field and persistence assertions passed.\n\nTC23 — Reopen and return to To do\nPreconditions: Signed in; create a task.\nInput: todo → in_progress → done → in_progress → todo\nSteps: Perform four PATCH requests in order.\nExpected: All 200; returned status matches each step; final status todo.\nActual: All status, response-field and persistence assertions passed.\n\nTC24 — Anonymous user cannot delete\nPreconditions: Owner has a done task; requesting client has no session.\nInput: DELETE existing done task without cookie\nSteps: Use a separate anonymous client to DELETE; list using owner session.\nExpected: 401; owner's task still exists.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 54,
+      "section": "Appendix · Full test register",
+      "title": "TC25–TC30: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC25 — Another user cannot delete\nPreconditions: Owner has a done task; second account signed in separately.\nInput: actor=second user; owner=first user; status=done\nSteps: DELETE as second user; list using owner session.\nExpected: 403; owner's task still exists.\nActual: All status, response-field and persistence assertions passed.\n\nTC26 — Owner cannot delete unfinished task\nPreconditions: Owner signed in with a todo task.\nInput: actor=owner; status=todo\nSteps: DELETE; list tasks.\nExpected: 409; Complete the task before deleting it; task still exists.\nActual: All status, response-field and persistence assertions passed.\n\nTC27 — Owner can delete completed task\nPreconditions: Owner signed in with a done task.\nInput: actor=owner; status=done\nSteps: DELETE; list tasks.\nExpected: 204 with empty body; task count becomes 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC28 — Complete a student's task workflow\nPreconditions: Fresh account; no tasks.\nInput: Prepare SQE submission; priority=high; q=SQE\nSteps: Register; sign in; create; search; start; complete; delete; list.\nExpected: 201 creation; correct search identity; 200 transitions; 204 deletion; final count=0.\nActual: All status, response-field and persistence assertions passed.\n\nTC29 — Sign out protects data and preserves tasks\nPreconditions: Signed in with one task.\nInput: Logout; protected GET and POST; sign in again\nSteps: Sign out; attempt list and create; sign in again; list.\nExpected: 200 logout; both unauthorized requests 401; original count remains 1 after login.\nActual: All status, response-field and persistence assertions passed.\n\nTC30 — SQL-like login input does not bypass authentication\nPreconditions: One registered account; requester signed out.\nInput: email=' OR 1=1 --; password=StudyPass123!\nSteps: Attempt login; attempt protected list.\nExpected: 401 for login and list; no authenticated session.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 55,
+      "section": "Appendix · Full test register",
+      "title": "TC31–TC32: inputs, expected and actual results",
+      "source": "tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}",
+      "notes": "TC31 — Reject a non-string title\nPreconditions: Signed in; no tasks.\nInput: JSON title=['not','text']\nSteps: POST task; list tasks.\nExpected: 400; Title must be a string; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nTC32 — Reject truncated JSON\nPreconditions: Signed in; no tasks.\nInput: Content-Type=application/json; body={\"title\":\nSteps: POST malformed request; list tasks.\nExpected: 400; Title must be a string; count remains 0.\nActual: All status, response-field and persistence assertions passed.\n\nEvidence / source: tests/blackbox/cases.json; evidence/blackbox/{results.json,execution.csv}"
+    },
+    {
+      "number": 56,
+      "section": "Appendix · Original Selenium captures",
+      "title": "TC08 and TC09: recorded browser screenshots",
+      "source": "evidence/selenium/TC08-pass.png; TC09-pass.png",
+      "notes": "These are the original screenshots taken by the six-case JavaScript Selenium run, not the later presentation demonstration. TC08: Correct credentials open the workspace — PASS. TC09: Incorrect password leaves the user signed out — PASS. The accompanying JSON and run.log record the assertions and outcomes.\n\nEvidence / source: evidence/selenium/TC08-pass.png; TC09-pass.png"
+    },
+    {
+      "number": 57,
+      "section": "Appendix · Original Selenium captures",
+      "title": "TC10 and TC18: recorded browser screenshots",
+      "source": "evidence/selenium/TC10-pass.png; TC18-pass.png",
+      "notes": "These are the original screenshots taken by the six-case JavaScript Selenium run, not the later presentation demonstration. TC10: Two-character task title is rejected — PASS. TC18: Mixed-case search finds the matching task — PASS. The accompanying JSON and run.log record the assertions and outcomes.\n\nEvidence / source: evidence/selenium/TC10-pass.png; TC18-pass.png"
+    },
+    {
+      "number": 58,
+      "section": "Appendix · Original Selenium captures",
+      "title": "TC28 and TC29: recorded browser screenshots",
+      "source": "evidence/selenium/TC28-pass.png; TC29-pass.png",
+      "notes": "These are the original screenshots taken by the six-case JavaScript Selenium run, not the later presentation demonstration. TC28: Create, find, start, complete and delete a task — PASS. TC29: Sign out hides the workspace; saved tasks survive — PASS. The accompanying JSON and run.log record the assertions and outcomes.\n\nEvidence / source: evidence/selenium/TC28-pass.png; TC29-pass.png"
+    }
+  ]
+}

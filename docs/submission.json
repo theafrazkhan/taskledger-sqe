@@ -1,0 +1,29 @@
+{
+  "course": "SE3002 - Software Quality Engineering",
+  "assignment": 3,
+  "members": [
+    {
+      "name": "Afraz Khan",
+      "student_id": "23p3034"
+    },
+    {
+      "name": "Shaheer Faisal",
+      "student_id": "23P-3000"
+    },
+    {
+      "name": "Ahmed",
+      "student_id": "23p-0607"
+    }
+  ],
+  "repository_url": "https://github.com/theafrazkhan/taskledger-sqe",
+  "pull_request_urls": [
+    "https://github.com/theafrazkhan/taskledger-sqe/pull/1"
+  ],
+  "verified_member_contributions": [
+    "Afraz Khan"
+  ],
+  "collaboration_status": "Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending",
+  "repository_visibility": "public",
+  "testing_branch_url": "https://github.com/theafrazkhan/taskledger-sqe/tree/testing/assignment-3",
+  "pull_request_state": "OPEN"
+}

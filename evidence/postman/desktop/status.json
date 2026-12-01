@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "recorded_at_utc": "2026-12-01T19:14:53.169281+00:00",
+  "runner": "Postman Desktop 11.71.7 Collection Runner",
+  "collection": "TaskLedger \u2014 SE3002 API tests",
+  "passed_assertions": 37,
+  "failed_assertions": 0,
+  "skipped_assertions": 0,
+  "iterations": 1,
+  "description": "The imported 18-request collection was run in the actual Postman desktop Collection Runner: 37 passed assertions, 0 failed, 0 skipped. See runner-summary.png and saved UI text.",
+  "requests": 18
+}

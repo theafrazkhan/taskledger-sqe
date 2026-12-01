@@ -1,0 +1,52 @@
+{
+  "started_at_utc": "2026-12-01T19:08:01.786Z",
+  "target": "http://127.0.0.1:5000",
+  "runner": "JavaScript Selenium WebDriver / Chrome",
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "TC08",
+      "name": "Correct credentials open the workspace",
+      "started_at_utc": "2026-12-01T19:08:33.308Z",
+      "status": "PASS",
+      "screenshot": "TC08-pass.png"
+    },
+    {
+      "id": "TC09",
+      "name": "Incorrect password leaves the user signed out",
+      "started_at_utc": "2026-12-01T19:08:34.876Z",
+      "status": "PASS",
+      "screenshot": "TC09-pass.png"
+    },
+    {
+      "id": "TC10",
+      "name": "Two-character task title is rejected",
+      "started_at_utc": "2026-12-01T19:08:35.854Z",
+      "status": "PASS",
+      "screenshot": "TC10-pass.png"
+    },
+    {
+      "id": "TC18",
+      "name": "Mixed-case search finds the matching task",
+      "started_at_utc": "2026-12-01T19:08:36.904Z",
+      "status": "PASS",
+      "screenshot": "TC18-pass.png"
+    },
+    {
+      "id": "TC28",
+      "name": "Create, find, start, complete and delete a task",
+      "started_at_utc": "2026-12-01T19:08:38.862Z",
+      "status": "PASS",
+      "screenshot": "TC28-pass.png"
+    },
+    {
+      "id": "TC29",
+      "name": "Sign out hides the workspace; saved tasks survive",
+      "started_at_utc": "2026-12-01T19:08:41.578Z",
+      "status": "PASS",
+      "screenshot": "TC29-pass.png"
+    }
+  ],
+  "browser": "154.0.8037.97",
+  "finished_at_utc": "2026-12-01T19:08:43.653Z"
+}

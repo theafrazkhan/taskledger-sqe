@@ -1,0 +1,729 @@
+{
+	"info": {
+		"_postman_id": "fca3794f-834d-4d82-911e-482186584785",
+		"name": "TaskLedger — SE3002 API tests",
+		"description": "18 ordered requests using GET, POST, PATCH and DELETE. Includes negative cases and status/field assertions. Run locally in the Postman Collection Runner or Newman. Uses a unique disposable account each run and the runner cookie jar. No successful execution is claimed by this exported file.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50759804",
+		"_collection_link": "https://thebestafraz-4272046.postman.co/workspace/Afraz-Khan's-Workspace~c131e1f2-e157-4ffc-884d-291c889a25f0/collection/50759804-fca3794f-834d-4d82-911e-482186584785?action=share&source=collection_link&creator=50759804"
+	},
+	"item": [
+		{
+			"name": "01 Reset session",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.collectionVariables.set(\"runEmail\", \"postman-\" + Date.now() + \"-\" + pm.variables.replaceIn(\"{{$randomUUID}}\") + \"@example.com\");",
+							"pm.collectionVariables.unset(\"taskId\");"
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Signed out message\", function () { pm.expect(pm.response.json().message).to.eql(\"Signed out\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/logout",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "02 Invalid email [TC02]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+							"pm.test(\"Email validation message\", function () { pm.expect(pm.response.json().error).to.eql(\"Enter a valid email address\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"API Student\",\n  \"email\": \"invalid.example.com\",\n  \"password\": \"StudyPass123!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/register",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "03 Register [TC01]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+							"pm.test(\"Email and numeric identity\", function () { const u=pm.response.json().user; pm.expect(u.email).to.eql(pm.collectionVariables.get(\"runEmail\")); pm.expect(u.id).to.be.a(\"number\"); });",
+							"pm.test(\"Password hash is private\", function () { pm.expect(pm.response.json().user).not.to.have.property(\"password_hash\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"API Student\",\n  \"email\": \"{{runEmail}}\",\n  \"password\": \"StudyPass123!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/register",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "04 Duplicate registration [TC07]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+							"pm.test(\"Duplicate message\", function () { pm.expect(pm.response.json().error).to.eql(\"Email is already registered\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"API Student\",\n  \"email\": \"{{runEmail}}\",\n  \"password\": \"StudyPass123!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/register",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "05 Incorrect password [TC09]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+							"pm.test(\"Credential message\", function () { pm.expect(pm.response.json().error).to.eql(\"Email or password is incorrect\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"{{runEmail}}\",\n  \"password\": \"WrongPass123!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "06 Login [TC08]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Logged-in identity\", function () { pm.expect(pm.response.json().user.email).to.eql(pm.collectionVariables.get(\"runEmail\")); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"{{runEmail}}\",\n  \"password\": \"StudyPass123!\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "07 List empty ledger",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Empty task list\", function () { pm.expect(pm.response.json()).to.eql({tasks:[],count:0}); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "08 Reject short title [TC10]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+							"pm.test(\"Title validation message\", function () { pm.expect(pm.response.json().error).to.eql(\"Title must contain 3–80 characters\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"xx\",\n  \"priority\": \"medium\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "09 Create a task [TC28]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+							"pm.test(\"Task fields\", function () { const t=pm.response.json().task; pm.expect(t.title).to.eql(\"Review API collection\"); pm.expect(t.status).to.eql(\"todo\"); pm.expect(t.priority).to.eql(\"high\"); pm.expect(t.id).to.be.a(\"number\"); pm.collectionVariables.set(\"taskId\",t.id); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Review API collection\",\n  \"priority\": \"high\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "10 Search [TC18]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Case-insensitive match\", function () { const d=pm.response.json(); pm.expect(d.count).to.eql(1); pm.expect(d.tasks[0].id).to.eql(Number(pm.collectionVariables.get(\"taskId\"))); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks?q=rEvIeW",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					],
+					"query": [
+						{
+							"key": "q",
+							"value": "rEvIeW"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "11 Reject skipped state [TC22]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+							"pm.test(\"Transition message\", function () { pm.expect(pm.response.json().error).to.eql(\"That status transition is not allowed\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"done\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks",
+						"{{taskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "12 Reject unfinished deletion [TC26]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 409\", function () { pm.response.to.have.status(409); });",
+							"pm.test(\"Deletion rule message\", function () { pm.expect(pm.response.json().error).to.eql(\"Complete the task before deleting it\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks",
+						"{{taskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "13 Start task [TC20]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Status is in_progress\", function () { pm.expect(pm.response.json().task.status).to.eql(\"in_progress\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"in_progress\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks",
+						"{{taskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "14 Complete task [TC21]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Status is done\", function () { pm.expect(pm.response.json().task.status).to.eql(\"done\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"status\": \"done\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks",
+						"{{taskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "15 Delete completed task [TC27]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 204\", function () { pm.response.to.have.status(204); });",
+							"pm.test(\"Body is empty\", function () { pm.expect(pm.response.text()).to.eql(\"\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks/{{taskId}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks",
+						"{{taskId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "16 Confirm deletion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"No remaining tasks\", function () { pm.expect(pm.response.json()).to.eql({tasks:[],count:0}); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "17 Logout [TC29]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+							"pm.test(\"Signed out message\", function () { pm.expect(pm.response.json().message).to.eql(\"Signed out\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/logout",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "18 Reject protected access after logout [TC29]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							"pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+							"pm.test(\"Authentication message\", function () { pm.expect(pm.response.json().error).to.eql(\"Authentication required\"); });"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/tasks",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"tasks"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://127.0.0.1:5000",
+			"type": "string"
+		},
+		{
+			"key": "runEmail",
+			"value": ""
+		},
+		{
+			"key": "taskId",
+			"value": ""
+		}
+	]
+}

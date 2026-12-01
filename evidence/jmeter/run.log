@@ -1,0 +1,75 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using tests/jmeter/taskledger.jmx
+Starting standalone test @ 2026 Dec 2 00:09:22 PKT (1796152162277)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =     10 in 00:00:01 =    8.1/s Avg:     8 Min:     2 Max:    32 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 00:09:23 PKT (1796152163613)
+... end of run
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using tests/jmeter/taskledger.jmx
+Starting standalone test @ 2026 Dec 2 00:09:26 PKT (1796152166753)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    105 in 00:00:03 =   33.7/s Avg:     3 Min:     1 Max:    51 Err:     0 (0.00%) Active: 5 Started: 5 Finished: 0
+summary +    145 in 00:00:04 =   39.2/s Avg:     2 Min:     1 Max:     6 Err:     0 (0.00%) Active: 0 Started: 5 Finished: 5
+summary =    250 in 00:00:07 =   36.7/s Avg:     3 Min:     1 Max:    51 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 00:09:33 PKT (1796152173706)
+... end of run
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using tests/jmeter/taskledger.jmx
+Starting standalone test @ 2026 Dec 2 00:09:37 PKT (1796152177820)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =     10 in 00:00:01 =    7.8/s Avg:     6 Min:     2 Max:    29 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 00:09:39 PKT (1796152179203)
+... end of run
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using tests/jmeter/taskledger.jmx
+Starting standalone test @ 2026 Dec 2 00:09:42 PKT (1796152182316)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =   1000 in 00:00:07 =  140.6/s Avg:     3 Min:     1 Max:    31 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 00:09:49 PKT (1796152189533)
+... end of run
+{
+  "recorded_at_utc": "2026-12-01T19:09:51.855701+00:00",
+  "runs": [
+    {
+      "users": 5,
+      "samples": 250,
+      "expected_samples": 250,
+      "average_ms": 3.004,
+      "throughput_per_second": 38.42,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "observed_seconds": 6.507,
+      "source": "evidence/jmeter/users-5.jtl"
+    },
+    {
+      "users": 20,
+      "samples": 1000,
+      "expected_samples": 1000,
+      "average_ms": 3.131,
+      "throughput_per_second": 146.499,
+      "errors": 0,
+      "error_rate_percent": 0.0,
+      "observed_seconds": 6.826,
+      "source": "evidence/jmeter/users-20.jtl"
+    }
+  ],
+  "throughput_definition": "Samples divided by seconds from first sample start to last sample end.",
+  "error_definition": "Unsuccessful JMeter samples, including response-assertion failures."
+}

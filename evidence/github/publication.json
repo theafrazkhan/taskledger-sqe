@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-12-01T20:26:27.585748+00:00",
+  "repository": {
+    "full_name": "theafrazkhan/taskledger-sqe",
+    "url": "https://github.com/theafrazkhan/taskledger-sqe",
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "pull_request": {
+    "author": {
+      "id": "U_kgDOByyGOg",
+      "is_bot": false,
+      "login": "theafrazkhan",
+      "name": "Afraz khan"
+    },
+    "baseRefName": "main",
+    "headRefName": "testing/assignment-3",
+    "mergeable": "UNKNOWN",
+    "number": 1,
+    "state": "OPEN",
+    "url": "https://github.com/theafrazkhan/taskledger-sqe/pull/1"
+  },
+  "verified_commits": [
+    {
+      "sha": "c85e85624739404e91fbc995a6ef148fc38f59bc",
+      "url": "https://github.com/theafrazkhan/taskledger-sqe/commit/c85e85624739404e91fbc995a6ef148fc38f59bc",
+      "author_login": "theafrazkhan",
+      "message": "Document application setup and link the testing feature branch"
+    },
+    {
+      "sha": "b2f7403092893da902c988c3fdd9f54cd9cc2bfc",
+      "url": "https://github.com/theafrazkhan/taskledger-sqe/commit/b2f7403092893da902c988c3fdd9f54cd9cc2bfc",
+      "author_login": "theafrazkhan",
+      "message": "Build Flask task manager with account sessions and task lifecycle"
+    }
+  ],
+  "remaining": "Meaningful contributions and review by Shaheer Faisal and Ahmed are not yet verified."
+}

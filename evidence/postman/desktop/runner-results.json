@@ -1,0 +1,114 @@
+{
+  "source": "Parsed from actual Postman desktop RUN SUMMARY text",
+  "source_file": "runner-summary-text.txt",
+  "requests": [
+    {
+      "method": "POST",
+      "request": "01 Reset session",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "02 Invalid email [TC02]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "03 Register [TC01]",
+      "passed_assertions": 3,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "04 Duplicate registration [TC07]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "05 Incorrect password [TC09]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "06 Login [TC08]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "GET",
+      "request": "07 List empty ledger",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "08 Reject short title [TC10]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "09 Create a task [TC28]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "GET",
+      "request": "10 Search [TC18]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "PATCH",
+      "request": "11 Reject skipped state [TC22]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "DELETE",
+      "request": "12 Reject unfinished deletion [TC26]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "PATCH",
+      "request": "13 Start task [TC20]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "PATCH",
+      "request": "14 Complete task [TC21]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "DELETE",
+      "request": "15 Delete completed task [TC27]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "GET",
+      "request": "16 Confirm deletion",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "POST",
+      "request": "17 Logout [TC29]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    },
+    {
+      "method": "GET",
+      "request": "18 Reject protected access after logout [TC29]",
+      "passed_assertions": 2,
+      "failed_assertions": 0
+    }
+  ]
+}

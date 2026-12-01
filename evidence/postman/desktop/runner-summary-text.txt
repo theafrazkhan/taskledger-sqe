@@ -1,0 +1,180 @@
+Home
+Workspaces
+API Network
+Search Postman
+Ctrl
+K
+  Invite
+Upgrade
+Afraz Khan's Workspace
+New
+Import
+Collections
+Environments
+History
+Flows
+My Collection
+TaskLedger — SE3002 API tests
+POST
+01 Reset session
+POST
+02 Invalid email [TC02]
+POST
+03 Register [TC01]
+POST
+04 Duplicate registration [TC07]
+POST
+05 Incorrect password [TC09]
+POST
+06 Login [TC08]
+GET
+07 List empty ledger
+POST
+08 Reject short title [TC10]
+POST
+09 Create a task [TC28]
+GET
+10 Search [TC18]
+PATCH
+11 Reject skipped state [TC22]
+DEL
+12 Reject unfinished deletion [TC26]
+PATCH
+13 Start task [TC20]
+PATCH
+14 Complete task [TC21]
+DEL
+15 Delete completed task [TC27]
+GET
+16 Confirm deletion
+POST
+17 Logout [TC29]
+GET
+18 Reject protected access after logout [TC29]
+Overview
+TaskLedger — SE3002 API tests
+TaskLedger — SE3002 API tests
+No environment
+TaskLedger — SE3002 API tests - Run results
+Ran today at 12:13:06 AM
+View all runs
+Run Again
+New Run
+Automate Run
+Share
+Source
+Runner
+Environment
+none
+Iterations
+1
+Duration
+1s 601ms
+All tests
+37
+Avg. Resp. Time
+35 ms
+RUN SUMMARY
+View Results
+1
+POST
+01 Reset session
+2
+ | 
+0
+POST
+02 Invalid email [TC02]
+2
+ | 
+0
+POST
+03 Register [TC01]
+3
+ | 
+0
+POST
+04 Duplicate registration [TC07]
+2
+ | 
+0
+POST
+05 Incorrect password [TC09]
+2
+ | 
+0
+POST
+06 Login [TC08]
+2
+ | 
+0
+GET
+07 List empty ledger
+2
+ | 
+0
+POST
+08 Reject short title [TC10]
+2
+ | 
+0
+POST
+09 Create a task [TC28]
+2
+ | 
+0
+GET
+10 Search [TC18]
+2
+ | 
+0
+PATCH
+11 Reject skipped state [TC22]
+2
+ | 
+0
+DELETE
+12 Reject unfinished deletion [TC26]
+2
+ | 
+0
+PATCH
+13 Start task [TC20]
+2
+ | 
+0
+PATCH
+14 Complete task [TC21]
+2
+ | 
+0
+DELETE
+15 Delete completed task [TC27]
+2
+ | 
+0
+GET
+16 Confirm deletion
+2
+ | 
+0
+POST
+17 Logout [TC29]
+2
+ | 
+0
+GET
+18 Reject protected access after logout [TC29]
+2
+ | 
+0
+Online
+Find and replace
+Console
+1
+Import Complete
+Postbot
+Runner
+Capture requests
+Cookies
+Vault
+Trash

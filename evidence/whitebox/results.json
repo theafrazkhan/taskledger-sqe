@@ -1,0 +1,82 @@
+{
+  "executed_at_utc": "2026-12-01T19:07:46.308089+00:00",
+  "function": "app.deletion_error",
+  "source": "def deletion_error(actor_id, owner_id, status):\n    \"\"\"Return the first failed deletion rule, or None when deletion is allowed.\"\"\"\n    if actor_id is None:\n        return \"Authentication required\", 401\n    if actor_id != owner_id:\n        return \"You do not own this task\", 403\n    if status != \"done\":\n        return \"Complete the task before deleting it\", 409\n    return None\n",
+  "source_start_line": 21,
+  "decision_count": 3,
+  "cyclomatic_complexity": 4,
+  "cfg_nodes": 9,
+  "cfg_edges": 11,
+  "tests_run": 4,
+  "failures": 0,
+  "errors": 0,
+  "paths": [
+    {
+      "path": "P1",
+      "input": [
+        null,
+        1,
+        "done"
+      ],
+      "output": [
+        "Authentication required",
+        401
+      ],
+      "executed_lines": [
+        23,
+        24
+      ]
+    },
+    {
+      "path": "P2",
+      "input": [
+        2,
+        1,
+        "done"
+      ],
+      "output": [
+        "You do not own this task",
+        403
+      ],
+      "executed_lines": [
+        23,
+        25,
+        26
+      ]
+    },
+    {
+      "path": "P3",
+      "input": [
+        1,
+        1,
+        "todo"
+      ],
+      "output": [
+        "Complete the task before deleting it",
+        409
+      ],
+      "executed_lines": [
+        23,
+        25,
+        27,
+        28
+      ]
+    },
+    {
+      "path": "P4",
+      "input": [
+        1,
+        1,
+        "done"
+      ],
+      "output": null,
+      "executed_lines": [
+        23,
+        25,
+        27,
+        29
+      ]
+    }
+  ],
+  "scope": "Basis paths of deletion_error only; not whole-application coverage."
+}
