@@ -197,7 +197,7 @@ def main():
               "total": len(results), "passed": sum(r["status"] == "PASS" for r in results), "cases": results}
     (output / "results.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     with (output / "execution.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["id", "technique", "name", "input", "expected", "actual", "status"])
+        writer = csv.DictWriter(handle, fieldnames=["id", "technique", "name", "input", "expected", "actual", "status"], lineterminator="\n")
         writer.writeheader()
         for result in results:
             actual = "; ".join(f"{r['method']} {r['path']}: {r['status']} {json.dumps(r['response'], ensure_ascii=False)}" for r in result["requests"])
