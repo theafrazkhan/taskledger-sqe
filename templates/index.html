@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskLedger · A little order, every day</title>
+  <link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="/" aria-label="TaskLedger home"><span class="brand-mark">t.</span>TaskLedger</a><span class="edition">YOUR WORK, IN ORDER.</span><button id="logout" class="quiet" hidden>Sign out</button></header>
+  <main>
+    <section id="auth-view" class="auth-layout">
+      <div class="intro"><p class="eyebrow">A SMALL SPACE FOR WHAT MATTERS</p><h1>A little order.<br>A clearer day.</h1><p class="lede">Collect the things you need to do.<br>Give each one a next step. Keep moving.</p><div class="paper-note"><span class="note-check" aria-hidden="true">✓</span><div>One thing at a time.<small>From an idea to a job well done.</small></div></div></div>
+      <section class="auth-panel" aria-labelledby="auth-heading"><div class="tabs"><button id="login-tab" class="tab active" aria-pressed="true">Sign in</button><button id="register-tab" class="tab" aria-pressed="false">Create account</button></div><h2 id="auth-heading">Welcome back.</h2><p id="auth-description" class="muted">Your next step is waiting for you.</p>
+        <form id="auth-form" novalidate>
+          <div id="name-field" hidden><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="50"></div>
+          <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" placeholder="you@example.com">
+          <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password"><p id="password-help" class="field-help" hidden>Use 8–64 characters.</p>
+          <p id="auth-message" class="message" role="status" aria-live="polite"></p><button id="auth-submit" class="primary full" type="submit">Sign in</button>
+        </form><p class="panel-foot">Less juggling. More getting things done.</p>
+      </section>
+    </section>
+    <section id="workspace" hidden>
+      <div class="workspace-heading"><div><p class="eyebrow" id="greeting">YOUR PERSONAL WORKSPACE</p><h1>The task ledger.</h1><p class="muted">Make a start. Find your focus. Finish well.</p></div><p class="workspace-note">Small steps<br><em>still count.</em></p></div>
+      <div class="stats" aria-label="Task totals"><div><strong id="total-count">0</strong><span>in your ledger</span></div><div><strong id="active-count">0</strong><span>in progress</span></div><div><strong id="done-count">0</strong><span>completed</span></div></div>
+      <div class="workspace-grid"><aside><p class="eyebrow">MAKE ROOM FOR THE NEXT THING</p><h2>Add a task.</h2><form id="task-form" novalidate><label for="title">What needs doing?</label><textarea id="title" rows="3" placeholder="A clear, small next step…" aria-describedby="title-help"></textarea><p id="title-help" class="field-help">3–80 characters, after trimming spaces.</p><label for="priority">Priority</label><select id="priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select><button class="primary full" id="add-task" type="submit">Add to ledger</button></form><p class="aside-note">Move tasks from To do to In progress, then to Done. Only completed tasks can be deleted.</p></aside>
+      <section class="ledger" aria-labelledby="list-heading"><div class="ledger-heading"><h2 id="list-heading">Your tasks</h2><span id="result-count" class="muted"></span></div><form id="search-form" class="toolbar"><label class="sr-only" for="search">Search task titles</label><input id="search" type="search" placeholder="Search your ledger…"><label class="sr-only" for="status-filter">Filter by status</label><select id="status-filter"><option value="">All statuses</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select><button class="secondary" type="submit">Search</button></form><p id="workspace-message" class="message" role="status" aria-live="polite"></p><div id="task-list" aria-live="polite"></div></section></div>
+    </section>
+  </main><footer><span>A place for the next small step.</span><span>TaskLedger / Local edition</span></footer>
+</body></html>
