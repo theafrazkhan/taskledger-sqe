@@ -1,0 +1,67 @@
+{
+  "purpose": "Additional presentation demonstrations on a separate SQLite database; not a replacement for the original recorded test runs.",
+  "target": "http://127.0.0.1:5000",
+  "browser": "154.0.8037.97",
+  "captures": [
+    {
+      "filename": "ui-login.png",
+      "description": "Live sign-in page before data entry.",
+      "captured_at_utc": "2026-12-01T19:29:41.451Z"
+    },
+    {
+      "filename": "ui-register.png",
+      "description": "Registration form with a fictional demonstration account; password field is masked.",
+      "captured_at_utc": "2026-12-01T19:29:41.864Z"
+    },
+    {
+      "filename": "ui-register-negative.png",
+      "description": "Actual rejection of the seven-character password boundary input.",
+      "captured_at_utc": "2026-12-01T19:29:42.037Z"
+    },
+    {
+      "filename": "ui-empty.png",
+      "description": "Newly authenticated account with no tasks.",
+      "captured_at_utc": "2026-12-01T19:29:42.907Z"
+    },
+    {
+      "filename": "ui-board.png",
+      "description": "Three tasks created through the live form with different priority values.",
+      "captured_at_utc": "2026-12-01T19:29:44.446Z"
+    },
+    {
+      "filename": "ui-title-negative.png",
+      "description": "Actual API validation message shown by the UI for a two-character title.",
+      "captured_at_utc": "2026-12-01T19:29:44.647Z"
+    },
+    {
+      "filename": "ui-delete-blocked.png",
+      "description": "An unfinished task is retained after its owner attempts deletion.",
+      "captured_at_utc": "2026-12-01T19:29:44.926Z"
+    },
+    {
+      "filename": "ui-in-progress.png",
+      "description": "The submission task is in progress; the task counter reflects the update.",
+      "captured_at_utc": "2026-12-01T19:29:45.496Z"
+    },
+    {
+      "filename": "ui-done.png",
+      "description": "The same task is completed; it can now be deleted or reopened.",
+      "captured_at_utc": "2026-12-01T19:29:46.016Z"
+    },
+    {
+      "filename": "ui-search.png",
+      "description": "Mixed-case search returns the matching Review API collection task.",
+      "captured_at_utc": "2026-12-01T19:29:46.318Z"
+    },
+    {
+      "filename": "ui-filter.png",
+      "description": "Done filter isolates the completed task while total counters include all three tasks.",
+      "captured_at_utc": "2026-12-01T19:29:46.572Z"
+    },
+    {
+      "filename": "ui-deleted.png",
+      "description": "Completed task is deleted; the Done-filtered list is empty and the total drops to two.",
+      "captured_at_utc": "2026-12-01T19:29:47.020Z"
+    }
+  ]
+}

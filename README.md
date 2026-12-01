@@ -93,6 +93,27 @@ Newman runs the exported Postman collection and saves JSON results. The separate
 
 `python scripts/build_report.py` rebuilds the PDF and final summary from saved evidence. It does not execute tests. `python scripts/package_submission.py` creates a submission ZIP and Git bundle beside this project. Regenerate the report and package after new test runs or GitHub work.
 
+## Presentation
+
+The detailed presentation is available as an editable PowerPoint and a matching PDF:
+
+- `reports/SE3002-Assignment-3-Presentation.pptx`
+- `reports/SE3002-Assignment-3-Presentation.pdf`
+
+It contains 58 slides with speaker notes, live application walkthrough captures, all six original Selenium screenshots, actual Postman desktop and JMeter captures, selected source code, commands, result tables, CFG/state diagrams, native performance charts and a complete 32-case appendix. The original 23-page testing report is in the same directory. `presentation/slide-index.json` records each slide's title, source references and notes.
+
+The additional UI demonstration captures in `presentation/assets/` use a separate SQLite database. The original measured test-run artifacts remain in `evidence/`.
+
+To rebuild the deck from the included evidence and captures:
+
+```bash
+npm install --prefix tools/presentation-builder pptxgenjs@4.0.1 --no-audit --no-fund
+node scripts/build_presentation.cjs
+libreoffice -env:UserInstallation=file:///tmp/taskledger-slides-libreoffice --headless --convert-to pdf --outdir reports reports/SE3002-Assignment-3-Presentation.pptx
+```
+
+The build uses Lato, Liberation Serif and DejaVu Sans Mono. The PDF preserves the rendered layout. LibreOffice is needed for the PDF conversion, while PowerPoint can open the PPTX directly.
+
 ## REST interface
 
 | Method | Path | Expected successful response |
