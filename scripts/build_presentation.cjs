@@ -15,6 +15,9 @@ const desktop = json('evidence/postman/desktop/status.json');
 const nm = json('evidence/postman/newman-results.json');
 const perf = json('evidence/jmeter/comparison.json');
 const group = json('docs/submission.json');
+const githubPublished=Boolean(group.repository_url);
+const remainingMembers=group.members.filter(m=>!group.verified_member_contributions.includes(m.name)).map(m=>m.name);
+const githubRemaining=githubPublished?'Remaining: '+remainingMembers.join(' and ')+' contributions/review.':'Remaining: GitHub repository, PR and member contributions.';
 const env = json('evidence/environment/environment.json');
 const collection = json('tests/postman/TaskLedger.postman_collection.json');
 const pptx = new PptxGenJS();
@@ -109,7 +112,7 @@ function note(s,label,x,y,w=12.1) {text(s,label,x,y,w,.5,14,{color:C.muted});}
 // Opening and application demonstration.
 {
  const s=base('Assignment 3','', 'Recorded software runs: 2 December 2026 (Asia/Karachi)',
- 'Introduce the project as a small local Flask/SQLite task manager. The presentation covers the actual application, derivation of test cases, source-level reasoning, real Selenium and Postman execution, and measured JMeter load. GitHub collaboration is still pending.');
+ 'Introduce the project as a small local Flask/SQLite task manager. The presentation covers the actual application, derivation of test cases, source-level reasoning, real Selenium and Postman execution, and measured JMeter load. '+group.collaboration_status);
  s.background={color:C.ink};
  rect(s,0,0,W,H,C.ink,C.ink);
  text(s,'SE3002 · SOFTWARE QUALITY ENGINEERING',.7,.54,11,.3,13,{bold:true,color:C.lime,charSpacing:2.4});
@@ -131,11 +134,11 @@ function note(s,label,x,y,w=12.1) {text(s,label,x,y,w,.5,14,{color:C.muted});}
   ['Newman','18 requests · 37 assertions passed','Full execution JSON + console output'],
   ['Apache JMeter','5 and 20 users · 0% errors','250 + 1,000 measured JTL samples']
  ],.5,1.72,[3.05,4.2,5.07],.66,17);
- note(s,'No application defect was detected within the executed scope. GitHub collaboration remains pending.',.53,6.52);
+ note(s,'No application defect was detected within the executed scope. '+(githubPublished?'Public repository and PR are online; remaining member contributions need verification.':'GitHub collaboration remains pending.'),.53,6.52);
 }
 {
  const s=base('Assignment coverage','The eight required tasks','Assignment brief; docs/submission.json; docs/test-design.md',
- 'Use this as the presentation roadmap. Marks are copied from the assignment brief, not a predicted grade. Tasks one through six and the testing summary have evidence. Task seven is partially prepared locally but needs a real hosted repository, pull request and genuine member contributions.');
+ 'Use this as the presentation roadmap. Marks are copied from the assignment brief, not a predicted grade. Tasks one through six and the testing summary have evidence. Task seven status: '+group.collaboration_status);
  table(s,['Task','Marks','Prepared / recorded work'],[
   ['1. Black-box testing','35','8 scenarios, 6 techniques, 32 designed and executed cases'],
   ['2. White-box testing','10','Selected function, CFG, complexity and 4 independent paths'],
@@ -143,7 +146,7 @@ function note(s,label,x,y,w=12.1) {text(s,label,x,y,w,.5,14,{color:C.muted});}
   ['4. Selenium JavaScript','15','6 browser cases, waits, assertions, logs and captures'],
   ['5. Postman','10','18 requests across GET, POST, PATCH and DELETE'],
   ['6. JMeter','10','5/20 users, matched workload, measured comparison'],
-  ['7. Git and GitHub','5','Local branches/commits; hosted collaboration still pending'],
+  ['7. Git and GitHub','5',githubPublished?'Public repository + open PR; remaining member contributions pending':'Local branches/commits; hosted collaboration still pending'],
   ['8. Final summary','5','Results, scope, limitations and overall assessment']
  ],.5,1.65,[3.45,.85,8.02],.57,15.5);
 }
@@ -536,12 +539,17 @@ for(const run of perf.runs){
 }
 // Collaboration, reports and reproduction.
 {
- const s=base('Task 7 · Git and GitHub','Local history exists; hosted collaboration is pending','git log --all; docs/collaboration.md; docs/submission.json',
- 'Show the real local repository structure without claiming a GitHub URL or contributions that have not happened. The app baseline is on main; the testing branch contains testing artifacts and measured evidence. To complete task seven, publish the repository, open a real pull request and have each member make meaningful contributions using their own identity.');
- code(s,'main\n  b2f7403  Build Flask task manager\n\ntesting/assignment-3\n  6ca9234  Preserve recorded CSV test data\n  509643a  Execute Selenium, Postman desktop and JMeter',.55,1.8,7.25,2.6,'Local branch and commit history',17);
- points(s,['Publish the repository.','Open and review a feature-branch PR.','Verify each member’s own contribution.'],8.2,1.98,4.58,1.12,20);
+ const s=base('Task 7 · Git and GitHub',githubPublished?'A public repository and a real feature-branch PR':'Local history exists; hosted collaboration is pending','docs/submission.json; evidence/github/publication.json; git log --all',
+ 'The app and setup README are on main. The testing/assignment-3 branch contains the complete test work, reports and slides, submitted through the linked pull request. '+group.collaboration_status+'. Verified contributors: '+group.verified_member_contributions.join(', ')+'. The PR remains open for real review; another member’s contribution or approval is not assumed.');
+ code(s,'main\n  b2f7403  Flask application baseline\n\ntesting/assignment-3\n  509643a  Actual software test evidence\n  d0288f7  Detailed testing presentation',.55,1.8,7.25,2.6,'Selected commits preserved in project history',17);
+ if(githubPublished){
+  text(s,'Public repository',8.2,1.9,4.58,.36,19,{bold:true});
+  text(s,group.repository_url.replace('github.com/','github.com/\n'),8.2,2.38,4.58,.78,16,{hyperlink:{url:group.repository_url}});
+  text(s,'Pull request #1 · '+group.pull_request_state,8.2,3.35,4.58,.36,19,{bold:true});
+  text(s,group.pull_request_urls[0].replace('github.com/','github.com/\n'),8.2,3.81,4.58,.78,16,{hyperlink:{url:group.pull_request_urls[0]}});
+ }else points(s,['Publish the repository.','Open and review a feature-branch PR.','Verify each member’s own contribution.'],8.2,1.98,4.58,1.12,20);
  command(s,'git push -u origin main\ngit push -u origin testing/assignment-3',.6,5.01,12.1,.96);
- note(s,'README and contribution workflow are prepared. No repository or PR URL is claimed in this deck.',.62,6.32);
+ note(s,githubPublished?githubRemaining:'README and contribution workflow are prepared. No repository or PR URL is claimed in this deck.',.62,6.32);
 }
 {
  const s=base('Submission evidence','The report and artifacts are part of the same project','reports/SE3002-Assignment-3-Testing-Report.pdf; README.md; evidence/manifest.sha256',
@@ -569,7 +577,7 @@ for(const run of perf.runs){
  text(s,'functional cases passed',.72,2.81,4.25,.43,21);
  text(s,'6 / 6',.68,3.65,4.2,.9,52,{fontFace:'Liberation Serif'});
  text(s,'browser cases passed',.72,4.62,4.25,.43,21);
- points(s,['4 white-box paths passed.','37 Postman assertions passed in each runner.','JMeter: zero errors at 5 and 20 users.','Remaining: GitHub repository, PR and member contributions.'],5.4,1.97,7.23,1.1,22);
+ points(s,['4 white-box paths passed.','37 Postman assertions passed in each runner.','JMeter: zero errors at 5 and 20 users.',githubRemaining],5.4,1.97,7.23,1.1,22);
  paragraph(s,'Quality conclusion: the exercised features work as specified; broader production-readiness claims need broader testing.',.74,6.03,11.9,.65,22,{fontFace:'Liberation Serif'});
 }
 // Appendix: all 32 test cases with expected and actual results.

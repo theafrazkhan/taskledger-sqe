@@ -229,6 +229,9 @@ def main():
                          and postman["status"] == "PASS" and comparison is not None)
     collaboration_complete = bool(metadata["repository_url"] and metadata["pull_request_urls"]
                                   and len(metadata["verified_member_contributions"]) >= len(metadata["members"]))
+    github_published = bool(metadata["repository_url"] and metadata["pull_request_urls"])
+    pending_members = [member["name"] for member in metadata["members"] if member["name"] not in metadata["verified_member_contributions"]]
+    remaining_collaboration = "Meaningful contributions and review by " + " and ".join(pending_members) + " remain pending." if pending_members else "Review the recorded GitHub collaboration evidence before submission."
     complete = (external_complete and collaboration_complete and blackbox["passed"] == len(catalog)
                 and whitebox.get("tests_run") == 4 and not whitebox.get("failures") and not whitebox.get("errors"))
     environment = load("evidence/environment/environment.json", {})
@@ -262,13 +265,13 @@ def main():
     if complete:
         summary += "The required testing and collaboration artifacts are recorded. The results assess this small classroom application and the measured local workload; they do not establish production readiness."
     elif external_complete:
-        summary += "The tested features behaved as specified and the short local load runs had no errors. The load endpoint only renders the home page; it does not establish performance of authenticated database operations. GitHub collaboration evidence remains pending."
+        summary += "The tested features behaved as specified and the short local load runs had no errors. The load endpoint only renders the home page; it does not establish performance of authenticated database operations. " + ("The public repository and feature-branch pull request are online. " + remaining_collaboration if github_published else "GitHub collaboration evidence remains pending.")
     else:
         summary += "The recorded results support the tested backend rules. Remaining tool runs and GitHub evidence are listed in this report."
     (ROOT / "docs/final-summary.md").write_text("# Final testing summary\n\n" + summary + "\n")
     story = [Spacer(1, 23*mm), para("SOFTWARE QUALITY ENGINEERING / SE3002"),
              Paragraph("TaskLedger<br/>Testing Report", styles["ReportTitle"]),
-             heading("Assignment 3", 2), para("Testing report based on recorded execution evidence." if complete else ("Software test runs completed. GitHub collaboration evidence remains pending." if external_complete else "Working report — see the execution status for pending requirements.")), Spacer(1, 7*mm),
+             heading("Assignment 3", 2), para("Testing report based on recorded execution evidence." if complete else ("Software tests completed; public repository and PR published. Remaining group-member contributions need verification." if external_complete and github_published else ("Software test runs completed. GitHub collaboration evidence remains pending." if external_complete else "Working report — see the execution status for pending requirements."))), Spacer(1, 7*mm),
              table([["Group member", "Student ID"], *[[member["name"], member["student_id"]] for member in metadata["members"]]], [WIDTH*.6, WIDTH*.4]),
              Spacer(1, 10*mm), para(f"Report generated: {generated}"),
              para("Application: local Flask/SQLite task manager with accounts, search, task creation, status updates and completed-task deletion."),
@@ -373,15 +376,16 @@ def main():
                   para("No performance trend can be inferred without measured JTL samples. The XML plan being well-formed does not establish that JMeter has loaded or executed it.")]
     story += [para("Metrics: mean elapsed sample time (ms); samples divided by first-start-to-last-end duration (requests/s); unsuccessful samples divided by total samples (%). A short single-machine run measures this setup only. Repetition, stable hardware and additional workloads would be needed for broader capacity conclusions."),
               heading("Task 7 — Git and GitHub collaboration"),
-              para("A real local repository has main and testing/assignment-3 branches. The application baseline and testing artifacts have separate commits. Local commits alone do not demonstrate the required GitHub collaboration."),
+              para("The public GitHub repository has main and testing/assignment-3 branches. Main contains the application and setup README; the feature branch contains the complete test artifacts and presentation, submitted through the open pull request for review. Publication and author association were verified through GitHub's API; see evidence/github/publication.json." if github_published else "A real local repository has main and testing/assignment-3 branches. The application baseline and testing artifacts have separate commits. Local commits alone do not demonstrate the required GitHub collaboration."),
               para("Repository: " + (metadata["repository_url"] or "Pending publication")),
               para("Pull requests: " + (", ".join(metadata["pull_request_urls"]) or "Pending")),
+              para("Complete testing branch: " + metadata.get("testing_branch_url", "Pending publication")),
               para("Verified member contributions: " + (", ".join(metadata["verified_member_contributions"]) or "Not yet verified on GitHub")),
-              para("Each member must make their own meaningful contribution and review an actual feature-branch pull request. docs/collaboration.md provides the workflow. Add verified links to docs/submission.json and regenerate this report."),
+              para(remaining_collaboration + " The pull request remains open for review. docs/collaboration.md provides the workflow." if github_published else "Each member must make their own meaningful contribution and review an actual feature-branch pull request. docs/collaboration.md provides the workflow. Add verified links to docs/submission.json and regenerate this report."),
               heading("Task 8 — Final testing summary"), para(summary),
               heading("Evidence and submission checklist", 2),
               para("Included: application source, test design, diagrams, functional case specifications and request records, white-box path results, Selenium scripts and screenshots, Postman collection and runner outputs, JMeter plan, measured samples, HTML dashboards, report generator, README and collaboration guide."),
-              para("Review every recorded result and the linked GitHub history before submission." if complete else ("Remaining submission requirement: verified GitHub repository and pull request links, with meaningful contributions by all three group members. Add these to docs/submission.json and regenerate the PDF and ZIP." if external_complete else "Complete the pending software runs and GitHub evidence listed above, then regenerate the PDF and ZIP."))]
+              para("Review every recorded result and the linked GitHub history before submission." if complete else (remaining_collaboration if external_complete and github_published else ("Remaining submission requirement: verified GitHub repository and pull request links, with meaningful contributions by all three group members. Add these to docs/submission.json and regenerate the PDF and ZIP." if external_complete else "Complete the pending software runs and GitHub evidence listed above, then regenerate the PDF and ZIP.")))]
     filename = ROOT / "reports/SE3002-Assignment-3-Testing-Report.pdf"
     doc = SimpleDocTemplate(str(filename), pagesize=(210*mm, 297*mm), rightMargin=18*mm, leftMargin=18*mm,
                             topMargin=18*mm, bottomMargin=22*mm,

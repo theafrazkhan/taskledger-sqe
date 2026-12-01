@@ -1,18 +1,22 @@
 # Git and GitHub collaboration
 
-Local history has a main branch for the initial Flask application and a testing/assignment-3 branch for testing artifacts. The configured local Git identity is used for local commits. This does not establish contributions by every group member or a GitHub pull request.
+## Published repository and pull request
 
-## Publish and open a real pull request
+- Public repository: https://github.com/theafrazkhan/taskledger-sqe
+- Complete testing branch: https://github.com/theafrazkhan/taskledger-sqe/tree/testing/assignment-3
+- Pull request #1: https://github.com/theafrazkhan/taskledger-sqe/pull/1
 
-Create an empty GitHub repository named `taskledger-sqe` under the chosen group owner's account. Do not initialize it with another README. In this project directory, use the exact repository URL returned by GitHub:
+The main branch contains the Flask application and setup README. The testing/assignment-3 branch contains the test design, scripts, actual execution records, reports and presentation. PR #1 submits that work into main and remains open for review.
+
+GitHub's API verified the repository visibility, branch names, PR author/state and Afraz Khan's commit association with theafrazkhan. See evidence/github/publication.json. Contributions or approvals by Shaheer Faisal and Ahmed have not yet been verified. Their remaining work is recorded in docs/submission.json and in the report.
+
+After cloning the public repository, switch to the testing branch to access the complete assignment files:
 
 ```bash
-git remote add origin YOUR_ACTUAL_REPOSITORY_URL
-git push -u origin main
-git push -u origin testing/assignment-3
+git clone https://github.com/theafrazkhan/taskledger-sqe.git
+cd taskledger-sqe
+git switch testing/assignment-3
 ```
-
-Open a pull request from testing/assignment-3 into main. Explain the test design, observed results and pending runs using the provided template. Have another member review the changes and check the evidence before merging. Update `docs/submission.json` with the actual repository URL and PR URL. Publicly accessible repositories are convenient for grading; choose access according to the instructor's submission rules.
 
 ## Meaningful work by each member
 

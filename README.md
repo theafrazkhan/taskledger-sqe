@@ -26,7 +26,7 @@ Real local software runs completed on 2 December 2026 (Asia/Karachi):
 
 The JMeter endpoint is the local home page, with 50 loops per user, a 2-second ramp-up and 100 ms pacing for both configurations. Raw JTL files, JMeter HTML dashboards and dashboard screenshots are included. This short local measurement does not establish production capacity or performance of authenticated database operations.
 
-The local repository contains `main` and `testing/assignment-3`. GitHub publication, a pull request and contributions by the other members remain pending. The report records the completed software tests and identifies the remaining collaboration evidence.
+The [public GitHub repository](https://github.com/theafrazkhan/taskledger-sqe) contains `main` and `testing/assignment-3`. [Pull request #1](https://github.com/theafrazkhan/taskledger-sqe/pull/1) submits the complete testing work for review. Afraz Khan's GitHub author association is verified; Shaheer Faisal and Ahmed's own contributions/review remain pending. The report records this status accurately.
 
 ## Setup on a normal local machine
 
@@ -132,4 +132,10 @@ Errors have `{"error":"message"}` JSON bodies. A title must contain 3–80 chara
 
 ## GitHub submission
 
-Repository URL: **pending publication**. Follow `docs/collaboration.md`; each member should contribute from their own account and review an actual pull request. Update `docs/submission.json` with verified repository and PR URLs before rebuilding the final report.
+Repository: [theafrazkhan/taskledger-sqe](https://github.com/theafrazkhan/taskledger-sqe).
+
+Complete assignment files: [testing/assignment-3](https://github.com/theafrazkhan/taskledger-sqe/tree/testing/assignment-3).
+
+Feature-branch review: [Pull request #1](https://github.com/theafrazkhan/taskledger-sqe/pull/1), from `testing/assignment-3` into `main`.
+
+`main` contains the application and setup README. The complete scripts, evidence, reports and presentation are on the testing branch while the PR is open. Follow `docs/collaboration.md` to complete each member's own contribution and review. `docs/submission.json` contains the verified links, and `evidence/github/publication.json` records the API verification.

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T20:06:23.619Z",
+  "generated_at_utc": "2026-12-01T20:29:54.836Z",
   "slides": 58,
   "application": "TaskLedger",
   "testing_report": "reports/SE3002-Assignment-3-Testing-Report.pdf",
@@ -10,7 +10,7 @@
       "section": "Assignment 3",
       "title": "TaskLedger — Software Quality Engineering",
       "source": "Recorded software runs: 2 December 2026 (Asia/Karachi)",
-      "notes": "Introduce the project as a small local Flask/SQLite task manager. The presentation covers the actual application, derivation of test cases, source-level reasoning, real Selenium and Postman execution, and measured JMeter load. GitHub collaboration is still pending.\n\nEvidence / source: Recorded software runs: 2 December 2026 (Asia/Karachi)"
+      "notes": "Introduce the project as a small local Flask/SQLite task manager. The presentation covers the actual application, derivation of test cases, source-level reasoning, real Selenium and Postman execution, and measured JMeter load. Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending\n\nEvidence / source: Recorded software runs: 2 December 2026 (Asia/Karachi)"
     },
     {
       "number": 2,
@@ -24,7 +24,7 @@
       "section": "Assignment coverage",
       "title": "The eight required tasks",
       "source": "Assignment brief; docs/submission.json; docs/test-design.md",
-      "notes": "Use this as the presentation roadmap. Marks are copied from the assignment brief, not a predicted grade. Tasks one through six and the testing summary have evidence. Task seven is partially prepared locally but needs a real hosted repository, pull request and genuine member contributions.\n\nEvidence / source: Assignment brief; docs/submission.json; docs/test-design.md"
+      "notes": "Use this as the presentation roadmap. Marks are copied from the assignment brief, not a predicted grade. Tasks one through six and the testing summary have evidence. Task seven status: Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending\n\nEvidence / source: Assignment brief; docs/submission.json; docs/test-design.md"
     },
     {
       "number": 4,
@@ -323,9 +323,9 @@
     {
       "number": 46,
       "section": "Task 7 · Git and GitHub",
-      "title": "Local history exists; hosted collaboration is pending",
-      "source": "git log --all; docs/collaboration.md; docs/submission.json",
-      "notes": "Show the real local repository structure without claiming a GitHub URL or contributions that have not happened. The app baseline is on main; the testing branch contains testing artifacts and measured evidence. To complete task seven, publish the repository, open a real pull request and have each member make meaningful contributions using their own identity.\n\nEvidence / source: git log --all; docs/collaboration.md; docs/submission.json"
+      "title": "A public repository and a real feature-branch PR",
+      "source": "docs/submission.json; evidence/github/publication.json; git log --all",
+      "notes": "The app and setup README are on main. The testing/assignment-3 branch contains the complete test work, reports and slides, submitted through the linked pull request. Public repository published; PR #1 open; Shaheer Faisal and Ahmed contributions/review pending. Verified contributors: Afraz Khan. The PR remains open for real review; another member’s contribution or approval is not assumed.\n\nEvidence / source: docs/submission.json; evidence/github/publication.json; git log --all"
     },
     {
       "number": 47,
