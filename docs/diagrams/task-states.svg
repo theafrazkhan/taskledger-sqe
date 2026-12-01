@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="490" height="190" preserveAspectRatio="xMinYMin meet" viewBox="0 0 490 190" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="490" height="190"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-190)" style="clip-path: url(#clip)">
+		<g transform="">
+			<circle cx="16" cy="113" r="5" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<rect x="43.0" y="96.0" width="90.0" height="34.0" rx="5" ry="0" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,91%); fill-rule: evenodd;"/>
+			<text x="76.492919921875" y="110" style="font-family: Report; font-size: 9px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,220) scale(1,-1)">To do</text>
+			<rect x="188.0" y="96.0" width="116.0" height="34.0" rx="5" ry="0" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,91%); fill-rule: evenodd;"/>
+			<text x="223.489013671875" y="110" style="font-family: Report; font-size: 9px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,220) scale(1,-1)">In progress</text>
+			<rect x="365.0" y="96.0" width="90.0" height="34.0" rx="5" ry="0" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,91%); fill-rule: evenodd;"/>
+			<text x="399.2421875" y="110" style="font-family: Report; font-size: 9px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,220) scale(1,-1)">Done</text>
+			<path d="M 21,113 L 43,113 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="43 113, 36.85692 109.644, 36.85692 116.356" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<path d="M 133,123 L 188,123 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="188 123, 181.8569 119.644, 181.8569 126.356" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<text x="151.552734375" y="140" style="font-family: Report; font-size: 8px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">Start</text>
+			<path d="M 188,103 L 133,103 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="133 103, 139.1431 106.356, 139.1431 99.64402" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<text x="147.994140625" y="80" style="font-family: Report; font-size: 8px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,160) scale(1,-1)">Return</text>
+			<path d="M 304,123 L 365,123 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="365 123, 358.8569 119.644, 358.8569 126.356" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<text x="316.880859375" y="140" style="font-family: Report; font-size: 8px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,280) scale(1,-1)">Complete</text>
+			<path d="M 365,103 L 304,103 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="304 103, 310.1431 106.356, 310.1431 99.64402" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<text x="319.98828125" y="80" style="font-family: Report; font-size: 8px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,160) scale(1,-1)">Reopen</text>
+			<rect x="365.0" y="16.0" width="90.0" height="28.0" rx="5" ry="0" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,91%); fill-rule: evenodd;"/>
+			<text x="394.489501953125" y="27" style="font-family: Report; font-size: 9px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,54) scale(1,-1)">Deleted</text>
+			<path d="M 410,96 L 410,44 Z" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1;"/>
+			<polygon points="410 44, 406.644 50.14308, 413.356 50.14308" style="stroke: rgb(9%,23%,21%); stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,23%,21%); fill-rule: evenodd;"/>
+			<text x="327.208984375" y="57" style="font-family: Report; font-size: 8px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,114) scale(1,-1)">Owner deletes</text>
+			<text x="146.204345703125" y="177" style="font-family: Report; font-size: 9px;fill: rgb(9%,23%,21%); stroke:none;" transform="translate(0,354) scale(1,-1)">Direct To do / Done transitions are rejected (409).</text>
+		</g>
+	</g>
+</svg>

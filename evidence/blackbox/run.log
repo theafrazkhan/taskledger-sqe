@@ -1,0 +1,33 @@
+TC01 PASS: Register with valid data
+TC02 PASS: Reject malformed email
+TC03 PASS: Password immediately below minimum
+TC04 PASS: Password at minimum
+TC05 PASS: Password at maximum
+TC06 PASS: Password immediately above maximum
+TC07 PASS: Duplicate email with case and surrounding spaces
+TC08 PASS: Sign in with correct credentials
+TC09 PASS: Reject incorrect password
+TC10 PASS: Task title immediately below minimum
+TC11 PASS: Task title at minimum
+TC12 PASS: Task title immediately above minimum
+TC13 PASS: Task title immediately below maximum
+TC14 PASS: Task title at maximum
+TC15 PASS: Task title immediately above maximum
+TC16 PASS: Reject whitespace-only title
+TC17 PASS: Reject priority outside allowed set
+TC18 PASS: Search without case sensitivity
+TC19 PASS: Search with no matching title
+TC20 PASS: Start a task
+TC21 PASS: Complete a started task
+TC22 PASS: Reject skipped lifecycle stage
+TC23 PASS: Reopen and return to To do
+TC24 PASS: Anonymous user cannot delete
+TC25 PASS: Another user cannot delete
+TC26 PASS: Owner cannot delete unfinished task
+TC27 PASS: Owner can delete completed task
+TC28 PASS: Complete a student's task workflow
+TC29 PASS: Sign out protects data and preserves tasks
+TC30 PASS: SQL-like login input does not bypass authentication
+TC31 PASS: Reject a non-string title
+TC32 PASS: Reject truncated JSON
+32/32 passed. Evidence: /home/theafrazkhan/Desktop/New Folder 16/taskledger/evidence/blackbox

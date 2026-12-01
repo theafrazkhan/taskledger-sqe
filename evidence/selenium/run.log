@@ -1,0 +1,7 @@
+
+> taskledger-sqe@1.0.0 test:selenium
+> node tests/selenium/taskledger.cjs
+
+Selenium could not execute: Cannot find module 'selenium-webdriver'
+Require stack:
+- /home/theafrazkhan/Desktop/New Folder 16/taskledger/tests/selenium/taskledger.cjs

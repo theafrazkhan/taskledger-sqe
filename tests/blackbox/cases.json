@@ -1,0 +1,322 @@
+[
+  {
+    "id": "TC01",
+    "scenario": "S01",
+    "technique": "Equivalence Partitioning",
+    "name": "Register with valid data",
+    "preconditions": "No existing account for the email.",
+    "input": "name=Afraz Test; email=afraz.test@example.com; password=StudyPass123!",
+    "steps": "POST /api/register; sign in with the new credentials.",
+    "expected": "201; public user fields returned; subsequent login is 200."
+  },
+  {
+    "id": "TC02",
+    "scenario": "S01",
+    "technique": "Equivalence Partitioning",
+    "name": "Reject malformed email",
+    "preconditions": "No account required.",
+    "input": "email=afraz.example.com; otherwise valid registration",
+    "steps": "POST /api/register.",
+    "expected": "400; Enter a valid email address."
+  },
+  {
+    "id": "TC03",
+    "scenario": "S01",
+    "technique": "Boundary Value Analysis",
+    "name": "Password immediately below minimum",
+    "preconditions": "No existing account.",
+    "input": "password='p' repeated 7 times",
+    "steps": "POST /api/register.",
+    "expected": "400; Password must contain 8–64 characters."
+  },
+  {
+    "id": "TC04",
+    "scenario": "S01",
+    "technique": "Boundary Value Analysis",
+    "name": "Password at minimum",
+    "preconditions": "No existing account.",
+    "input": "password='p' repeated 8 times",
+    "steps": "Register; then sign in with the same password.",
+    "expected": "201 registration; 200 login."
+  },
+  {
+    "id": "TC05",
+    "scenario": "S01",
+    "technique": "Boundary Value Analysis",
+    "name": "Password at maximum",
+    "preconditions": "No existing account.",
+    "input": "password='p' repeated 64 times",
+    "steps": "Register; then sign in with the same password.",
+    "expected": "201 registration; 200 login."
+  },
+  {
+    "id": "TC06",
+    "scenario": "S01",
+    "technique": "Boundary Value Analysis",
+    "name": "Password immediately above maximum",
+    "preconditions": "No existing account.",
+    "input": "password='p' repeated 65 times",
+    "steps": "POST /api/register.",
+    "expected": "400; Password must contain 8–64 characters."
+  },
+  {
+    "id": "TC07",
+    "scenario": "S01",
+    "technique": "Error Guessing",
+    "name": "Duplicate email with case and surrounding spaces",
+    "preconditions": "Register afraz.test@example.com first.",
+    "input": "second email='  AFRAZ.TEST@EXAMPLE.COM  '",
+    "steps": "Attempt a second registration with the same normalized email.",
+    "expected": "409; Email is already registered."
+  },
+  {
+    "id": "TC08",
+    "scenario": "S02",
+    "technique": "Equivalence Partitioning",
+    "name": "Sign in with correct credentials",
+    "preconditions": "Registered account; signed out.",
+    "input": "afraz.test@example.com / StudyPass123!",
+    "steps": "POST /api/login; GET /api/me.",
+    "expected": "200 for both; same public user identity."
+  },
+  {
+    "id": "TC09",
+    "scenario": "S02",
+    "technique": "Equivalence Partitioning",
+    "name": "Reject incorrect password",
+    "preconditions": "Registered account; signed out.",
+    "input": "afraz.test@example.com / WrongPass123!",
+    "steps": "POST /api/login; GET /api/me.",
+    "expected": "401 login with generic credential error; 401 profile access."
+  },
+  {
+    "id": "TC10",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title immediately below minimum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='xx'; priority=medium",
+    "steps": "POST /api/tasks; GET /api/tasks.",
+    "expected": "400; Title must contain 3–80 characters; count remains 0."
+  },
+  {
+    "id": "TC11",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title at minimum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='xxx'; priority=medium",
+    "steps": "Create task; list tasks.",
+    "expected": "201; exact title; todo status; count=1."
+  },
+  {
+    "id": "TC12",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title immediately above minimum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='xxxx'; priority=medium",
+    "steps": "Create task; list tasks.",
+    "expected": "201; exact title; todo status; count=1."
+  },
+  {
+    "id": "TC13",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title immediately below maximum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='x' repeated 79 times; priority=medium",
+    "steps": "Create task; list tasks.",
+    "expected": "201; exact title; todo status; count=1."
+  },
+  {
+    "id": "TC14",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title at maximum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='x' repeated 80 times; priority=medium",
+    "steps": "Create task; list tasks.",
+    "expected": "201; exact title; todo status; count=1."
+  },
+  {
+    "id": "TC15",
+    "scenario": "S03",
+    "technique": "Boundary Value Analysis",
+    "name": "Task title immediately above maximum",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='x' repeated 81 times; priority=medium",
+    "steps": "Create task; list tasks.",
+    "expected": "400; title-length error; count remains 0."
+  },
+  {
+    "id": "TC16",
+    "scenario": "S03",
+    "technique": "Error Guessing",
+    "name": "Reject whitespace-only title",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title='   \\t   '",
+    "steps": "Create task; list tasks.",
+    "expected": "400; title-length error after trimming; count remains 0."
+  },
+  {
+    "id": "TC17",
+    "scenario": "S03",
+    "technique": "Equivalence Partitioning",
+    "name": "Reject priority outside allowed set",
+    "preconditions": "Registered and signed in; no tasks.",
+    "input": "title=Review test scenarios; priority=urgent",
+    "steps": "Create task; list tasks.",
+    "expected": "400; Priority must be low, medium or high; count remains 0."
+  },
+  {
+    "id": "TC18",
+    "scenario": "S04",
+    "technique": "Equivalence Partitioning",
+    "name": "Search without case sensitivity",
+    "preconditions": "Signed in; tasks Review API collection and Write report.",
+    "input": "q=rEvIeW",
+    "steps": "GET /api/tasks?q=rEvIeW.",
+    "expected": "200; exactly Review API collection returned; count=1."
+  },
+  {
+    "id": "TC19",
+    "scenario": "S04",
+    "technique": "Equivalence Partitioning",
+    "name": "Search with no matching title",
+    "preconditions": "Signed in; one task exists.",
+    "input": "q=unfindable",
+    "steps": "GET /api/tasks?q=unfindable.",
+    "expected": "200; tasks=[] and count=0."
+  },
+  {
+    "id": "TC20",
+    "scenario": "S05",
+    "technique": "State Transition Testing",
+    "name": "Start a task",
+    "preconditions": "Signed in; a todo task exists.",
+    "input": "status=in_progress",
+    "steps": "PATCH task; inspect returned status.",
+    "expected": "200; todo becomes in_progress."
+  },
+  {
+    "id": "TC21",
+    "scenario": "S05",
+    "technique": "State Transition Testing",
+    "name": "Complete a started task",
+    "preconditions": "Signed in; a todo task exists.",
+    "input": "status=in_progress followed by status=done",
+    "steps": "Start task; mark it done.",
+    "expected": "Both requests 200; final status done."
+  },
+  {
+    "id": "TC22",
+    "scenario": "S05",
+    "technique": "State Transition Testing",
+    "name": "Reject skipped lifecycle stage",
+    "preconditions": "Signed in; a todo task exists.",
+    "input": "status=done directly from todo",
+    "steps": "PATCH task; list tasks.",
+    "expected": "409; transition error; persisted status remains todo."
+  },
+  {
+    "id": "TC23",
+    "scenario": "S05",
+    "technique": "State Transition Testing",
+    "name": "Reopen and return to To do",
+    "preconditions": "Signed in; create a task.",
+    "input": "todo → in_progress → done → in_progress → todo",
+    "steps": "Perform four PATCH requests in order.",
+    "expected": "All 200; returned status matches each step; final status todo."
+  },
+  {
+    "id": "TC24",
+    "scenario": "S06",
+    "technique": "Decision Table Testing",
+    "name": "Anonymous user cannot delete",
+    "preconditions": "Owner has a done task; requesting client has no session.",
+    "input": "DELETE existing done task without cookie",
+    "steps": "Use a separate anonymous client to DELETE; list using owner session.",
+    "expected": "401; owner's task still exists."
+  },
+  {
+    "id": "TC25",
+    "scenario": "S06",
+    "technique": "Decision Table Testing",
+    "name": "Another user cannot delete",
+    "preconditions": "Owner has a done task; second account signed in separately.",
+    "input": "actor=second user; owner=first user; status=done",
+    "steps": "DELETE as second user; list using owner session.",
+    "expected": "403; owner's task still exists."
+  },
+  {
+    "id": "TC26",
+    "scenario": "S06",
+    "technique": "Decision Table Testing",
+    "name": "Owner cannot delete unfinished task",
+    "preconditions": "Owner signed in with a todo task.",
+    "input": "actor=owner; status=todo",
+    "steps": "DELETE; list tasks.",
+    "expected": "409; Complete the task before deleting it; task still exists."
+  },
+  {
+    "id": "TC27",
+    "scenario": "S06",
+    "technique": "Decision Table Testing",
+    "name": "Owner can delete completed task",
+    "preconditions": "Owner signed in with a done task.",
+    "input": "actor=owner; status=done",
+    "steps": "DELETE; list tasks.",
+    "expected": "204 with empty body; task count becomes 0."
+  },
+  {
+    "id": "TC28",
+    "scenario": "S08",
+    "technique": "Scenario-Based Testing",
+    "name": "Complete a student's task workflow",
+    "preconditions": "Fresh account; no tasks.",
+    "input": "Prepare SQE submission; priority=high; q=SQE",
+    "steps": "Register; sign in; create; search; start; complete; delete; list.",
+    "expected": "201 creation; correct search identity; 200 transitions; 204 deletion; final count=0."
+  },
+  {
+    "id": "TC29",
+    "scenario": "S07",
+    "technique": "Scenario-Based Testing",
+    "name": "Sign out protects data and preserves tasks",
+    "preconditions": "Signed in with one task.",
+    "input": "Logout; protected GET and POST; sign in again",
+    "steps": "Sign out; attempt list and create; sign in again; list.",
+    "expected": "200 logout; both unauthorized requests 401; original count remains 1 after login."
+  },
+  {
+    "id": "TC30",
+    "scenario": "S02",
+    "technique": "Error Guessing",
+    "name": "SQL-like login input does not bypass authentication",
+    "preconditions": "One registered account; requester signed out.",
+    "input": "email=' OR 1=1 --; password=StudyPass123!",
+    "steps": "Attempt login; attempt protected list.",
+    "expected": "401 for login and list; no authenticated session."
+  },
+  {
+    "id": "TC31",
+    "scenario": "S03",
+    "technique": "Equivalence Partitioning",
+    "name": "Reject a non-string title",
+    "preconditions": "Signed in; no tasks.",
+    "input": "JSON title=['not','text']",
+    "steps": "POST task; list tasks.",
+    "expected": "400; Title must be a string; count remains 0."
+  },
+  {
+    "id": "TC32",
+    "scenario": "S03",
+    "technique": "Error Guessing",
+    "name": "Reject truncated JSON",
+    "preconditions": "Signed in; no tasks.",
+    "input": "Content-Type=application/json; body={\"title\":",
+    "steps": "POST malformed request; list tasks.",
+    "expected": "400; Title must be a string; count remains 0."
+  }
+]

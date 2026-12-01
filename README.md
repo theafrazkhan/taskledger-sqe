@@ -1,0 +1,104 @@
+# TaskLedger
+
+A small Flask and SQLite task manager for SE3002 Software Quality Engineering, Assignment 3.
+
+| Group member | Student ID |
+|---|---|
+| Afraz Khan | 23p3034 |
+| Shaheer Faisal | 23P-3000 |
+| Ahmed | 23p-0607 |
+
+Register, sign in, add tasks, search titles, move work through To do / In progress / Done, delete completed tasks, and sign out. The UI uses plain HTML, CSS and JavaScript; the server exposes REST APIs. No paid service or external database is needed.
+
+## Current execution status
+
+The saved run has **32/32 functional cases passing** through Flask's in-process test client and **4/4 basis-path tests passing** for `deletion_error`. Raw request/response records and logs are included. These results do not establish browser or network behavior.
+
+The current workspace prevents creating a local TCP socket and cannot resolve dependency-download hosts. Selenium's JavaScript package, Newman and JMeter could not be installed here. Chrome and the Postman desktop executable are present, but no browser workflow or Postman request collection has executed. Their runner attempts are marked BLOCKED. The JMeter plan has been checked as XML only; no load samples, throughput, response-time results or load-test screenshots exist yet.
+
+The local repository contains `main` and `testing/assignment-3`. GitHub publication, a pull request and contributions by the other members remain pending. The PDF is a working report until these execution and collaboration requirements are completed.
+
+## Setup on a normal local machine
+
+Use Linux/macOS with Python 3.10+, Node.js 20+, Java 17+ and Google Chrome. A matching ChromeDriver must be installed or Selenium Manager must be able to download it. Install Python's venv support if `python3 -m venv` is unavailable. Run these commands in this directory:
+
+```bash
+bash scripts/setup.sh
+source .venv/bin/activate
+python -m flask --app app seed-demo
+python app.py
+```
+
+Open http://127.0.0.1:5000. The optional demo account is `student@example.com` / `DemoPass123!`. You can also create your own account. Seeding is idempotent and never resets an existing account. Stop the server with Ctrl+C.
+
+`setup.sh` installs Python requirements, JavaScript dependencies and Apache JMeter 5.6.3 into `tools/` if JMeter is not already available. The archive is verified against the official SHA-512 checksum. It needs internet access. `tools/` and all local databases are excluded from Git.
+
+The database defaults to `instance/tasks.sqlite`. The optional `TASKLEDGER_DATABASE` environment variable selects another SQLite file. Set `TASKLEDGER_SECRET` to a random local secret if sessions should survive server restarts; the default is a fresh random key on every process start. Keep secrets out of Git. This prototype binds only to loopback and is intended for classroom use.
+
+## Execute everything
+
+Stop any existing server on port 5000, then run:
+
+```bash
+bash scripts/run_all.sh
+```
+
+The script runs the functional and path tests, starts its own Flask server using `instance/integration.sqlite`, executes real Selenium and Newman processes, runs both JMeter configurations, builds the PDF, and stops only the server it started. A nonzero exit means a stage failed. Logs explain the failure; a prepared test is never recorded as a pass. The browser/API fixtures create unique disposable accounts. The integration database persists for inspection.
+
+To see the actual browser, run `HEADED=1 bash scripts/run_all.sh`. Optional `CHROME_BINARY` and `CHROMEDRIVER_PATH` variables select installed binaries. The six Selenium cases take PNG screenshots after execution. Existing evidence files are replaced by a fresh run; preserve evidence before rerunning if you need a historical comparison. JMeter JTLs are archived automatically before replacement.
+
+## Run individual stages
+
+Functional and white-box tests need no local server:
+
+```bash
+python -m tests.blackbox.run_cases
+python -m tests.test_whitebox
+```
+
+For Selenium, Newman and JMeter, first start `python app.py` in another terminal:
+
+```bash
+npm run test:selenium
+npm run test:postman
+bash scripts/run_jmeter.sh
+python scripts/build_report.py
+```
+
+Newman runs the exported Postman collection and saves JSON results. It does not provide evidence of a Postman desktop GUI run. For desktop Postman, follow `docs/tool-execution.md`, save its actual Collection Runner results and screenshots, then reference them in the report. The installed JMeter GUI can open `tests/jmeter/taskledger.jmx`; the script uses JMeter's non-GUI engine for measured load and generates HTML dashboards.
+
+## Assignment files
+
+| Requirement | Files |
+|---|---|
+| Test scenarios and six techniques | `docs/test-design.md`, `tests/blackbox/cases.json` |
+| CFG, complexity and independent paths | `docs/diagrams/deletion-cfg.svg`, `tests/test_whitebox.py`, PDF |
+| Execution and defects | `evidence/blackbox/results.json`, `execution.csv`, `docs/defects.md` |
+| Selenium JavaScript | `tests/selenium/taskledger.cjs`, `evidence/selenium/` |
+| Postman collection and local environment | `tests/postman/`, `evidence/postman/` |
+| JMeter plan and results directory | `tests/jmeter/taskledger.jmx`, `evidence/jmeter/` |
+| Collaboration steps and suggested work | `docs/collaboration.md`, `.github/pull_request_template.md` |
+| Testing report and final summary | `reports/SE3002-Assignment-3-Testing-Report.pdf`, `docs/final-summary.md` |
+| Local tool versions and failed server startup | `evidence/environment/` |
+
+`python scripts/build_report.py` rebuilds the PDF and final summary from saved evidence. It does not execute tests. `python scripts/package_submission.py` creates a submission ZIP and Git bundle beside this project. Regenerate the report and package after completing the external-tool runs and GitHub work.
+
+## REST interface
+
+| Method | Path | Expected successful response |
+|---|---|---|
+| GET | `/api/health` | 200, application identity |
+| POST | `/api/register` | 201, public user fields |
+| POST | `/api/login` | 200, public user fields and session cookie |
+| POST | `/api/logout` | 200, signed-out message |
+| GET | `/api/me` | 200, signed-in identity |
+| GET | `/api/tasks?q=term&status=todo` | 200, current user's tasks and count |
+| POST | `/api/tasks` | 201, new task; JSON title and optional priority |
+| PATCH | `/api/tasks/<id>` | 200, updated task; JSON status only |
+| DELETE | `/api/tasks/<id>` | 204, empty body; completed task only |
+
+Errors have `{"error":"message"}` JSON bodies. A title must contain 3–80 characters after trimming; a password must contain 8–64 characters. Priority is low/medium/high. Lifecycle transitions are todo ↔ in_progress ↔ done. A deletion request for an existing task returns 401 without a session, 403 for another user, 409 for an unfinished task, or 204 for its completed owner. An unknown task ID returns 404. See the design document for full expectations and scope limits.
+
+## GitHub submission
+
+Repository URL: **pending publication**. Follow `docs/collaboration.md`; each member should contribute from their own account and review an actual pull request. Update `docs/submission.json` with verified repository and PR URLs before rebuilding the final report.

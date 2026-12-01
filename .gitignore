@@ -5,5 +5,5 @@ __pycache__/
 instance/
 .coverage
 .env
+.run_all.lock/
 tools/
-evidence/**/failure-*.png

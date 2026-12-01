@@ -1,0 +1,9 @@
+{
+  "started_at_utc": "2026-12-01T18:23:59.955Z",
+  "target": "http://127.0.0.1:5000",
+  "runner": "JavaScript Selenium WebDriver / Chrome",
+  "status": "BLOCKED",
+  "cases": [],
+  "reason": "Error: Cannot find module 'selenium-webdriver'\nRequire stack:\n- /home/theafrazkhan/Desktop/New Folder 16/taskledger/tests/selenium/taskledger.cjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)\n    at Function._load (node:internal/modules/cjs/loader:1192:37)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)\n    at Module.require (node:internal/modules/cjs/loader:1463:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/theafrazkhan/Desktop/New Folder 16/taskledger/tests/selenium/taskledger.cjs:117:23\n    at Object.<anonymous> (/home/theafrazkhan/Desktop/New Folder 16/taskledger/tests/selenium/taskledger.cjs:150:3)",
+  "finished_at_utc": "2026-12-01T18:23:59.957Z"
+}

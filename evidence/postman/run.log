@@ -1,0 +1,7 @@
+
+> taskledger-sqe@1.0.0 test:postman
+> node scripts/run_postman.cjs
+
+Cannot find module 'newman'
+Require stack:
+- /home/theafrazkhan/Desktop/New Folder 16/taskledger/scripts/run_postman.cjs

@@ -1,0 +1,6 @@
+{
+  "status": "BLOCKED",
+  "runner": "Postman collection via Newman",
+  "reason": "Cannot find module 'newman'\nRequire stack:\n- /home/theafrazkhan/Desktop/New Folder 16/taskledger/scripts/run_postman.cjs",
+  "recorded_at_utc": "2026-12-01T18:23:59.971Z"
+}
